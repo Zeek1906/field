@@ -105,6 +105,7 @@ details.sec > summary .n { color: var(--muted); font-family: var(--font-body); f
 .row .k { color: var(--muted); }
 .row .vv { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .row.c3 { grid-template-columns: 1.2fr 1fr 1fr; }
+.row.c4 { grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 8px; font-size: 14px; }
 .row.diff .vv { background: var(--diff); border-radius: 4px; padding: 0 4px; }
 .mini { margin: 4px 0 12px; }
 .filter { width: 100%; font: inherit; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); margin: 10px 0 0; }
@@ -159,6 +160,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 .more { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
 .more summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .more .n { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.cmphead.c4 { grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 8px; font-size: 15px; }
 .cmphead { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; font-family: var(--font-display); font-weight: 600; font-size: 18px; padding: 8px 0; border-bottom: 2px solid var(--line); }
 @media (max-width: 420px) { h2.q { font-size: 27px; } .row { grid-template-columns: 1fr 1fr; } }
 </style>
@@ -187,7 +189,7 @@ var BRANDS = {
   alfa: { label: "Alfa Romeo", color: "#ba0816", site: "alfaromeousa.com", file: "data-alfa.json", pm: "p", sub: "Giulia, Stelvio, Tonale", order: ["Giulia","Stelvio","Tonale"], ph: "Find a model or trim: Tonale Veloce horsepower, Giulia AWD warranty", note: "" }
 };
 var BR = null, CACHE = {}, HINTS = { jeep:"jeep compass cherokee wrangler gladiator wagoneer rubicon sahara mojave trailhawk", dodge:"dodge charger durango hellcat scat daytona", chrysler:"chrysler pacifica voyager", alfa:"alfa romeo giulia stelvio tonale veloce sprint intensa tributo italiano eawd", fiat:"fiat 500e topolino abarth icona inspi armani", ram:"ram 1500 2500 3500 4500 5500 promaster tradesman laramie longhorn rebel" };
-var D = null, S = { view: "home", name: "", year: 0, ti: -1, ci: -1, q: "", all: false, from: "", via: false };
+var D = null, S = { view: "home", name: "", year: 0, ti: -1, ci: -1, c2: -1, q: "", all: false, from: "", via: false };
 function price(t){ return BR.pm === "m" ? t.m : t.p; }
 var SECS = [["mechanical","Powertrain and suspension"],["exterior","Exterior"],["interior","Interior and tech"],["safety","Safety and security"],["dimensions","Dimensions and capacities"],["warranty","Limited warranty"]];
 var ALIAS = { coverage:["warranty"], carplay:["carplay","apple"], bluetooth:["bluetooth"], leather:["leather"], mileage:["mpg"], economy:["mpg","economy"], fuel:["fuel","mpg"], engine:["engine","cylinder","valvetrain","compressor","horsepower","torque"], hp:["hp","horsepower"], power:["horsepower","hp","torque"], tow:["tow"], seats:["seat"], seating:["seat"], screen:["touchscreen","screen","display","uconnect"], sunroof:["sunroof","moonroof","skyroof","open air"], wheels:["wheel"], tires:["tire"], size:["length","width","height","wheelbase"], dimensions:["length","width","height","wheelbase","legroom","headroom"], cargo:["cargo"], price:["price"] };
@@ -355,25 +357,52 @@ function viewPickCmp(){
   });
   return h + "</div>";
 }
-function viewCompare(){
+function viewPickCmp3(){
   var v = vehicle(S.name, S.year), a = S.ti, b = S.ci;
+  var h = crumbs([BR.label, S.name + " " + S.year, "Compare"], "compare") + '<h2 class="q">Add a third trim to compare</h2><div class="list">';
+  sortedTrims(v).forEach(function(x){
+    if (x.i === a || x.i === b) return;
+    var dl = price(x.t) - price(v.trims[a]);
+    h += '<button class="opt" data-c2="' + x.i + '"><div><div class="t">' + esc(trimName(v, x.t)) + '</div><div class="s">' + (dl === 0 ? "Same price" : (dl > 0 ? "+" : "\u2212") + money(Math.abs(dl)) + " vs " + esc(trimName(v, v.trims[a]))) + '</div></div><div class="p">' + money(price(x.t)) + "</div></button>";
+  });
+  return h + "</div>";
+}
+function viewCompare(){
+  var v = vehicle(S.name, S.year), cols = [S.ti, S.ci], three = S.c2 > -1;
+  if (three) cols.push(S.c2);
+  var cc = three ? "c4" : "c3";
   var h = crumbs([BR.label, S.name + " " + S.year, "Compare"], S.via ? "sheet" : "pickcmp");
-  h += stepUpCard(v, a, b);
-  h += '<div class="cmphead"><div></div><div>' + esc(trimName(v, v.trims[a])) + "</div><div>" + esc(trimName(v, v.trims[b])) + "</div></div>";
-  h += '<div class="row c3"><div class="k">' + (BR.pm === "m" ? "Starting MSRP" : "Base MSRP") + '</div><div class="vv">' + money(price(v.trims[a])) + '</div><div class="vv">' + money(price(v.trims[b])) + "</div></div>";
+  if (!three) h += stepUpCard(v, cols[0], cols[1]);
+  h += '<div class="cmphead ' + cc + '"><div></div>' + cols.map(function(i){ return "<div>" + esc(trimName(v, v.trims[i])) + "</div>"; }).join("") + "</div>";
+  h += '<div class="row ' + cc + '"><div class="k">' + (BR.pm === "m" ? "Starting MSRP" : "Base MSRP") + "</div>" + cols.map(function(i){ return '<div class="vv">' + money(price(v.trims[i])) + "</div>"; }).join("") + "</div>";
+  h += '<div class="actions" style="margin-top:12px">' + (three ? '<button class="btn sec2" data-rm3="1">Remove third trim</button>' : (v.trims.length > 2 ? '<button class="btn sec2" data-add3="1">Add a third trim</button>' : "")) + "</div>";
   h += '<div class="pills" style="margin-top:12px"><button class="pill" data-diff="0" aria-pressed="' + (!S.all) + '">Differences only</button><button class="pill" data-diff="1" aria-pressed="' + S.all + '">All rows</button></div>';
   var any = false;
   SECS.forEach(function(s){
-    var rows = v.rows.filter(function(r){ if (r[0] !== s[0]) return false; var x = val(r,a), y = val(r,b); return S.all ? (x || y) : x !== y; });
+    var rows = v.rows.filter(function(r){
+      if (r[0] !== s[0]) return false;
+      var vals = cols.map(function(i){ return val(r, i); });
+      if (S.all) return vals.some(function(x){ return x; });
+      return vals.some(function(x){ return x !== vals[0]; });
+    });
     if (!rows.length) return; any = true;
-    h += '<details class="sec" open><summary>' + s[1] + ' <span class="n">' + rows.length + '</span></summary><div class="in">' + rows.map(function(r){ var x = fmtV(r[2], val(r,a)), y = fmtV(r[2], val(r,b)); return '<div class="row c3' + (x !== y ? " diff" : "") + '"><div class="k">' + esc(r[2]) + '</div><div class="vv">' + esc(x || "—") + '</div><div class="vv">' + esc(y || "—") + "</div></div>"; }).join("") + "</div></details>";
+    h += '<details class="sec" open><summary>' + s[1] + ' <span class="n">' + rows.length + '</span></summary><div class="in">' + rows.map(function(r){
+      var fx = cols.map(function(i){ return fmtV(r[2], val(r, i)); });
+      var diff = fx.some(function(x){ return x !== fx[0]; });
+      return '<div class="row ' + cc + (diff ? " diff" : "") + '"><div class="k">' + esc(r[2]) + "</div>" + fx.map(function(x){ return '<div class="vv">' + esc(x || "\u2014") + "</div>"; }).join("") + "</div>";
+    }).join("") + "</div></details>";
   });
-  var onlyA = [], onlyB = [];
-  v.pk.forEach(function(p){ var x = std(p[1][a]), y = std(p[1][b]); if (x && !y) onlyA.push(p[0]); if (y && !x) onlyB.push(p[0]); });
-  if (onlyA.length || onlyB.length){
-    h += '<details class="sec"><summary>Standard equipment on only one trim <span class="n">' + (onlyA.length + onlyB.length) + '</span></summary><div class="in">';
-    h += "<h4>Only on " + esc(trimName(v, v.trims[a])) + '</h4><div class="chips mini">' + (onlyA.map(function(n){ return '<span class="chip">' + esc(n) + "</span>"; }).join("") || '<span class="muted">Nothing</span>') + "</div>";
-    h += "<h4>Only on " + esc(trimName(v, v.trims[b])) + '</h4><div class="chips mini">' + (onlyB.map(function(n){ return '<span class="chip">' + esc(n) + "</span>"; }).join("") || '<span class="muted">Nothing</span>') + "</div></div></details>";
+  var only = cols.map(function(){ return []; }), total = 0;
+  v.pk.forEach(function(p){
+    var st = cols.map(function(i){ return std(p[1][i]); });
+    st.forEach(function(x, k){ if (x && st.every(function(y, m){ return m === k || !y; })){ only[k].push(p[0]); total++; } });
+  });
+  if (total){
+    h += '<details class="sec"><summary>Standard equipment on only one trim <span class="n">' + total + '</span></summary><div class="in">';
+    cols.forEach(function(i, k){
+      h += "<h4>Only on " + esc(trimName(v, v.trims[i])) + '</h4><div class="chips mini">' + (only[k].map(function(n){ return '<span class="chip">' + esc(n) + "</span>"; }).join("") || '<span class="muted">Nothing</span>') + "</div>";
+    });
+    h += "</div></details>";
   }
   if (!any) h += '<div class="empty">No spec differences found between these trims.</div>';
   return h;
@@ -635,7 +664,7 @@ function showLoadError(k, err){
 }
 function pickBrand(k, keepQ){
   BR = BRANDS[k]; D = CACHE[k] || null; setTheme(k);
-  S.view = "home"; S.name = ""; S.year = 0; S.ti = -1; S.ci = -1; S.all = false; S.from = "";
+  S.view = "home"; S.name = ""; S.year = 0; S.ti = -1; S.ci = -1; S.c2 = -1; S.all = false; S.from = "";
   if (!keepQ){ S.q = ""; $("q").value = ""; }
   $("q").placeholder = BR.ph;
   if (D){ finishLoad(); render(); return; }
@@ -692,23 +721,27 @@ function render(){
   else if (S.view === "model") h = viewModel();
   else if (S.view === "sheet") h = viewSheet();
   else if (S.view === "pickcmp") h = viewPickCmp();
+  else if (S.view === "pickcmp3") h = viewPickCmp3();
   else if (S.view === "new") h = viewNew();
   else h = viewCompare();
   $("main").innerHTML = h;
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", function(e){
-  var el = e.target.closest("[data-brand],[data-model],[data-trim],[data-year],[data-askyear],[data-go],[data-cmp],[data-diff],[data-step],[data-retry],[data-full]");
+  var el = e.target.closest("[data-brand],[data-model],[data-trim],[data-year],[data-askyear],[data-go],[data-cmp],[data-add3],[data-rm3],[data-c2],[data-diff],[data-step],[data-retry],[data-full]");
   if (!el) return;
   if (el.dataset.brand){ pickBrand(el.dataset.brand); return; }
   if (el.dataset.go === "brands"){ BR = null; D = null; setTheme(null); S.q = ""; $("q").value = ""; $("q").placeholder = "Find a model or trim: Compass Limited towing, Charger Scat Pack, 1500 Laramie"; $("stamp").textContent = ""; $("foot").textContent = ""; render(); return; }
   if (el.dataset.retry){ pickBrand(el.dataset.retry, true); return; }
-  if (el.dataset.step){ S.via = true; S.ci = +el.dataset.step; S.view = "compare"; S.all = false; render(); return; }
+  if (el.dataset.step){ S.via = true; S.c2 = -1; S.ci = +el.dataset.step; S.view = "compare"; S.all = false; render(); return; }
   if (el.dataset.model){ S.from = ""; S.name = el.dataset.model; var ys = Object.keys(models()[S.name]).map(Number).sort(); if (!S.year || !models()[S.name][S.year]) S.year = ys[ys.length-1]; S.view = "model"; S.q = ""; $("q").value = ""; }
   else if (el.dataset.year){ S.year = +el.dataset.year; if (S.q){ var keep = S.q.replace(/\b20(25|26|27)\b/g,"").trim(); S.q = keep + " " + S.year; $("q").value = S.q; } }
   else if (el.dataset.askyear){ var kq = S.q.replace(/\b20(25|26|27)\b/g,"").trim(); S.q = kq + " " + el.dataset.askyear; $("q").value = S.q; }
-  else if (el.dataset.trim){ S.from = ""; S.ti = +el.dataset.trim; S.view = "sheet"; S.q = ""; $("q").value = ""; }
-  else if (el.dataset.cmp){ S.via = false; S.ci = +el.dataset.cmp; S.view = "compare"; S.all = false; }
+  else if (el.dataset.trim){ S.c2 = -1; S.from = ""; S.ti = +el.dataset.trim; S.view = "sheet"; S.q = ""; $("q").value = ""; }
+  else if (el.dataset.add3){ S.view = "pickcmp3"; }
+  else if (el.dataset.rm3){ S.c2 = -1; S.view = "compare"; }
+  else if (el.dataset.c2){ S.c2 = +el.dataset.c2; S.view = "compare"; S.all = false; }
+  else if (el.dataset.cmp){ S.via = false; S.c2 = -1; S.ci = +el.dataset.cmp; S.view = "compare"; S.all = false; }
   else if (el.dataset.full){ S.full = !S.full; el.setAttribute("aria-pressed", S.full); el.textContent = S.full ? "Hide empty rows" : el.dataset.lbl; var vv = vehicle(S.name, S.year); $("sheetbody").innerHTML = sheetBody(vv, S.ti, ($("tf").value || "").trim().toLowerCase()); return; }
   else if (el.dataset.diff){ S.all = el.dataset.diff === "1"; var y0 = window.scrollY; render(); window.scrollTo(0, y0); return; }
   else if (el.dataset.go){ S.view = el.dataset.go; if (S.view === "home") { S.q = ""; $("q").value = ""; } }
