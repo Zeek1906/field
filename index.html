@@ -187,7 +187,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <script>
 var BRANDS = {
   jeep: { label: "Jeep", color: "#1e4544", site: "jeep.com", file: "data-jeep.json", pm: "m", sub: "Compass · Cherokee · Wrangler · Gladiator · Grand Cherokee · Wagoneer", order: ["Compass","Cherokee","Wrangler","Gladiator","Grand Cherokee","Grand Wagoneer","Wagoneer S"], ph: "Find a model or trim: Compass Limited towing, Gladiator Mojave payload", note: " Wagoneer S shows only 2025 because that is all jeep.com lists." },
-  ram: { label: "Ram", color: "#880d00", site: "ramtrucks.com", file: "data-ram.json", pm: "p", sub: "1500 · 2500 · 3500 · Chassis Cab · ProMaster", order: ["Ram 1500","Ram 2500","Ram 3500","Ram 3500 Chassis Cab","Ram 4500 Chassis Cab","Ram 5500 Chassis Cab","Ram ProMaster","Ram ProMaster EV"], ph: "Find a model or trim: 1500 Laramie towing, ProMaster payload", note: "" },
+  ram: { label: "Ram", color: "#880d00", site: "ramtrucks.com", file: "data-ram.json", pm: "p", sub: "1500 · 2500 · 3500 · Chassis Cab · ProMaster", order: ["Ram 1500","Ram 2500","Ram 3500","Ram 3500 Chassis Cab","Ram 4500 Chassis Cab","Ram 5500 Chassis Cab","Ram ProMaster","Ram ProMaster City","Ram ProMaster EV"], ph: "Find a model or trim: 1500 Laramie towing, ProMaster payload", note: "" },
   dodge: { label: "Dodge", color: "#d50000", site: "dodge.com", file: "data-dodge.json", pm: "p", sub: "Charger · Durango", order: ["Charger","Durango"], ph: "Find a model or trim: Charger Scat Pack horsepower, Durango towing", note: "" },
   chrysler: { label: "Chrysler", color: "#063e77", site: "chrysler.com", file: "data-chrysler.json", pm: "p", sub: "Pacifica (Voyager LX is under Pacifica 2026)", order: ["Pacifica"], ph: "Find a model or trim: Pacifica Limited towing, Voyager LX fuel economy", note: " Voyager LX is a 2026 trim listed under Pacifica; the 2027 Pacifica LX replaces it." },
   fiat: { label: "Fiat", color: "#a6192e", site: "fiatusa.com", file: "data-fiat.json", pm: "p", sub: "500e, Topolino", order: ["500e","Topolino"], ph: "Find a model or trim: 500e Icona range, Topolino safety features", note: "" },
@@ -590,7 +590,7 @@ function viewNew(){
 }
 
 /* ---------- ask bar ---------- */
-function tokens(q){ return q.toLowerCase().replace(/[^a-z0-9.\- ]/g," ").split(/\s+/).filter(Boolean); }
+function tokens(q){ return q.toLowerCase().replace(/[\u2013\u2014]/g,"-").replace(/\b0\s*to\s*60\b/g,"0-60").replace(/[^a-z0-9.\- ]/g," ").split(/\s+/).filter(Boolean); }
 function hit(hay, tok){
   var alts = (ALIAS[tok] || []).concat([tok]);
   if (tok.length > 3 && /s$/.test(tok)) alts.push(tok.slice(0, -1));
@@ -599,15 +599,39 @@ function hit(hay, tok){
 }
 function fmatch(f, hay){ if (!f) return true; hay = hay.toLowerCase(); return f.split(/\s+/).filter(Boolean).every(function(t){ return hit(hay, t); }); }
 function secLabel(k){ for (var j = 0; j < SECS.length; j++) if (SECS[j][0] === k) return SECS[j][1]; return k; }
+var PERF_TOK = /^(0-60|0to60|060|0-100|acceleration|accelerate|quarter|quarter-mile|fastest|quickest|performance)$/;
+function perfList(best, years){
+  var rows = [];
+  D.vehicles.forEach(function(v){
+    if (best && v.name !== best) return;
+    if (years.length && years.indexOf(v.year) < 0) return;
+    v.trims.forEach(function(t, i){ var r = perfFor(v, t); if (r && r.z60 !== undefined) rows.push({ v: v, i: i, r: r, t: t }); });
+  });
+  rows.sort(function(a, b){ return a.r.z60 - b.r.z60 || b.v.year - a.v.year; });
+  var h = '<h2 class="q">' + (best ? esc(best) + " " : "") + '0-60 times</h2><p class="muted">Fastest first. Only trims where the brand publishes a figure are listed; "targeted" is the brand\'s own target, not a measured result. Tap a trim for the full numbers and the brand link.</p>';
+  if (!rows.length){
+    return h + '<div class="empty">' + (PERF.length ? "No brand-published 0-60 is in the app for " + (best ? "this model" : "these trims") + ". The app only lists figures the brand shows on its own performance pages." : "Performance figures are still loading. Try again in a moment.") + "</div>";
+  }
+  h += '<div class="list">';
+  rows.forEach(function(x){
+    var tg = (x.r.tg || []).indexOf("z60") > -1;
+    var sub = [x.v.year + " " + x.v.name, x.r.q !== undefined ? "1/4 mile " + x.r.q.toFixed(1) + " sec" : ""].filter(Boolean).join(" · ");
+    h += '<button class="opt" data-perf="' + esc(x.v.name) + "|" + x.v.year + "|" + x.i + '"><div><div class="t">' + esc(trimName(x.v, x.t)) + '</div><div class="s">' + esc(sub) + '</div></div><div class="p">' + x.r.z60.toFixed(1) + " sec" + (tg ? " (targeted)" : "") + "</div></button>";
+  });
+  return h + "</div>";
+}
 function viewAsk(q){
   var tk = tokens(q), m = models(), years = [];
   if (BR.label === "Chrysler" && tk.indexOf("voyager") > -1 && tk.indexOf("pacifica") < 0){ tk.push("pacifica"); if (!/20(25|26|27)/.test(q)) tk.push("2026"); }
   tk = tk.filter(function(t){ if (/^20(25|26|27)$/.test(t)){ years.push(+t); return false; } return true; });
+  var pi = tk.some(function(t){ return PERF_TOK.test(t); });
+  if (pi) tk = tk.filter(function(t){ return !PERF_TOK.test(t); });
   var best = null;
   Object.keys(m).forEach(function(n){
     var nt = n.toLowerCase().split(" ").filter(function(t){ return t !== "ram"; });
     if (nt.every(function(t){ return tk.indexOf(t) > -1; }) && (!best || nt.length > best.toLowerCase().split(" ").filter(function(t){ return t !== "ram"; }).length)) best = n;
   });
+  if (pi) return perfList(best, years);
   if (!best){
     var near = Object.keys(m).filter(function(n){ return tk.some(function(t){ return n.toLowerCase().indexOf(t) > -1; }); });
     var h = '<h2 class="q">Which model?</h2><p class="muted">Start with a model name, then add a trim or a topic. Example: "Compass Limited towing".</p><div class="list">';
@@ -762,7 +786,7 @@ function render(){
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", function(e){
-  var el = e.target.closest("[data-brand],[data-model],[data-trim],[data-year],[data-askyear],[data-go],[data-cmp],[data-add3],[data-rm3],[data-c2],[data-diff],[data-step],[data-retry],[data-full]");
+  var el = e.target.closest("[data-brand],[data-model],[data-trim],[data-perf],[data-year],[data-askyear],[data-go],[data-cmp],[data-add3],[data-rm3],[data-c2],[data-diff],[data-step],[data-retry],[data-full]");
   if (!el) return;
   if (el.dataset.brand){ pickBrand(el.dataset.brand); return; }
   if (el.dataset.go === "brands"){ BR = null; D = null; setTheme(null); S.q = ""; $("q").value = ""; $("q").placeholder = "Find a model or trim: Compass Limited towing, Charger Scat Pack, 1500 Laramie"; $("stamp").textContent = ""; $("foot").textContent = ""; render(); return; }
@@ -771,6 +795,7 @@ document.addEventListener("click", function(e){
   if (el.dataset.model){ S.from = ""; S.name = el.dataset.model; var ys = Object.keys(models()[S.name]).map(Number).sort(); if (!S.year || !models()[S.name][S.year]) S.year = ys[ys.length-1]; S.view = "model"; S.q = ""; $("q").value = ""; }
   else if (el.dataset.year){ S.year = +el.dataset.year; if (S.q){ var keep = S.q.replace(/\b20(25|26|27)\b/g,"").trim(); S.q = keep + " " + S.year; $("q").value = S.q; } }
   else if (el.dataset.askyear){ var kq = S.q.replace(/\b20(25|26|27)\b/g,"").trim(); S.q = kq + " " + el.dataset.askyear; $("q").value = S.q; }
+  else if (el.dataset.perf){ var pp = el.dataset.perf.split("|"); S.name = pp[0]; S.year = +pp[1]; S.ti = +pp[2]; S.c2 = -1; S.from = ""; S.view = "sheet"; S.q = ""; $("q").value = ""; }
   else if (el.dataset.trim){ S.c2 = -1; S.from = ""; S.ti = +el.dataset.trim; S.view = "sheet"; S.q = ""; $("q").value = ""; }
   else if (el.dataset.add3){ S.view = "pickcmp3"; }
   else if (el.dataset.rm3){ S.c2 = -1; S.view = "compare"; }
