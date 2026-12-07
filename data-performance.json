@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-07",
+  "about": "Performance figures exactly as published on each brand's own performance or capability page. Entries are matched to trims by model, year and a trim-name pattern; first match wins. Fields: z60 = 0-60 mph (sec), z100 = 0-100 mph (sec), q = quarter mile (sec), top = top speed (mph). tg lists fields the brand labels TARGETED.",
+  "rules": [
+    {"brand":"dodge","model":"Charger","year":2026,"match":"DAYTONA SCAT PACK","z60":3.3,"q":11.5,"tg":["z60"],"fig":"Charger Daytona Scat Pack","src":"https://www.dodge.com/charger/performance.html"},
+    {"brand":"dodge","model":"Charger","year":2026,"match":"SCAT PACK","z60":3.9,"q":12.2,"tg":[],"fig":"Charger Scat Pack","src":"https://www.dodge.com/charger/performance.html"},
+    {"brand":"dodge","model":"Charger","year":2026,"match":"R/T","z60":4.6,"q":12.9,"tg":["z60"],"fig":"Charger R/T","src":"https://www.dodge.com/charger/performance.html"},
+
+    {"brand":"dodge","model":"Charger","year":2027,"match":"SUPER BEE","z60":3.6,"q":11.8,"tg":["z60","q"],"fig":"Charger Super Bee (Launch Edition)","src":"https://www.dodge.com/2027/charger/performance.html"},
+    {"brand":"dodge","model":"Charger","year":2027,"match":"^CHARGER SCAT PACK","z60":3.9,"q":12.2,"tg":[],"fig":"Charger Scat Pack","src":"https://www.dodge.com/2027/charger/performance.html"},
+    {"brand":"dodge","model":"Charger","year":2027,"match":"^CHARGER R/T","z60":4.6,"q":12.9,"tg":[],"fig":"Charger R/T","src":"https://www.dodge.com/2027/charger/performance.html"},
+
+    {"brand":"dodge","model":"Durango","year":2026,"match":"HELLCAT","z60":3.5,"tg":[],"fig":"Durango SRT Hellcat","src":"https://www.dodge.com/durango/performance.html"},
+    {"brand":"dodge","model":"Durango","year":2026,"match":"R/T 392","z60":4.4,"tg":[],"fig":"Durango R/T 392","src":"https://www.dodge.com/durango/performance.html"},
+    {"brand":"dodge","model":"Durango","year":2027,"match":"HELLCAT","z60":3.5,"tg":[],"fig":"Durango SRT Hellcat","src":"https://www.dodge.com/2027/durango/performance.html"},
+    {"brand":"dodge","model":"Durango","year":2027,"match":"R/T 392","z60":4.4,"tg":[],"fig":"Durango R/T 392","src":"https://www.dodge.com/2027/durango/performance.html"},
+
+    {"brand":"jeep","model":"Wrangler","year":2026,"match":"392","z60":4.5,"tg":[],"fig":"Wrangler 392 (6.4L HEMI V8)","src":"https://www.jeep.com/wrangler/capability.html"},
+    {"brand":"jeep","model":"Wrangler","year":2027,"match":"392","z60":4.5,"tg":[],"fig":"Wrangler 392 (6.4L HEMI V8)","src":"https://www.jeep.com/2027/wrangler/capability.html"},
+
+    {"brand":"ram","model":"Ram 1500","year":2027,"match":"TRX","z60":3.5,"z100":10.0,"q":12.2,"tg":[],"note":"Ram's page says the TRX horsepower and torque are preliminary ratings and that preproduction models are shown, so production vehicles may differ.","fig":"Ram 1500 TRX SRT","src":"https://www.ramtrucks.com/2027/ram-1500/trx/performance.html"},
+    {"brand":"ram","model":"Ram 1500","year":2027,"match":"RHO","z60":4.6,"z100":11.7,"q":13.1,"top":118,"tg":[],"fig":"Ram 1500 RHO","src":"https://www.ramtrucks.com/towing/engine-performance/2027/rho.html"},
+    {"brand":"ram","model":"Ram 1500","year":2026,"match":"RHO","z60":4.6,"z100":11.7,"q":13.1,"top":118,"tg":[],"fig":"Ram 1500 RHO","src":"https://www.ramtrucks.com/towing/engine-performance/2026/rho.html"}
+  ]
+}

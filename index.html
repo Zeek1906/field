@@ -90,6 +90,11 @@ h2.q { font-family: var(--font-display); font-weight: 700; font-size: 30px; line
 .hero .pn { font-size: 13px; color: var(--muted); }
 .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.perf { margin: 14px 0 4px; }
+.perf .ph { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin-bottom: -4px; }
+.perf .tiles { margin: 8px 0; }
+.perf .pn a { color: inherit; text-decoration: underline; }
+.tg { font-family: var(--font-body, inherit); font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 .tile .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .tile .v { font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
@@ -190,6 +195,34 @@ var BRANDS = {
 };
 var BR = null, CACHE = {}, HINTS = { jeep:"jeep compass cherokee wrangler gladiator wagoneer rubicon sahara mojave trailhawk", dodge:"dodge charger durango hellcat scat daytona", chrysler:"chrysler pacifica voyager", alfa:"alfa romeo giulia stelvio tonale veloce sprint intensa tributo italiano eawd", fiat:"fiat 500e topolino abarth icona inspi armani", ram:"ram 1500 2500 3500 4500 5500 promaster tradesman laramie longhorn rebel" };
 var D = null, S = { view: "home", name: "", year: 0, ti: -1, ci: -1, c2: -1, q: "", all: false, from: "", via: false };
+var PERF = [];
+function perfFor(v, t){
+  var k = curKey(), n = t.n.toUpperCase();
+  for (var i = 0; i < PERF.length; i++){
+    var r = PERF[i];
+    if (r.brand === k && r.model === v.name && r.year === v.year && new RegExp(r.match).test(n)) return r;
+  }
+  return null;
+}
+function perfBlock(v, t){
+  var r = perfFor(v, t); if (!r) return "";
+  var F = [["z60","0-60 mph"," sec"],["q","Quarter mile"," sec"],["z100","0-100 mph"," sec"],["top","Top speed"," mph"]];
+  var tiles = F.filter(function(f){ return r[f[0]] !== undefined; }).map(function(f){
+    var isT = (r.tg || []).indexOf(f[0]) > -1;
+    return '<div class="tile"><div class="l">' + f[1] + '</div><div class="v">' + (f[0] === "top" ? r[f[0]] : r[f[0]].toFixed(1)) + f[2] + (isT ? ' <span class="tg">targeted</span>' : "") + "</div></div>";
+  }).join("");
+  var anyT = (r.tg || []).length > 0;
+  return '<div class="perf"><div class="ph">Performance</div><div class="tiles">' + tiles + '</div><div class="pn">Brand-published figures for the ' + esc(r.fig) + ", model year " + r.year + "." +
+    (anyT ? " Targeted means the brand's own target, not a measured result." : "") + (r.note ? " " + esc(r.note) : "") +
+    ' <a href="' + esc(r.src) + '" target="_blank" rel="noopener">See the brand page</a>. Confirm there before quoting.</div></div>';
+}
+function loadPerf(){
+  fetch("data-performance.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if (!d || !d.rules) return;
+    PERF = d.rules;
+    if (S.view === "sheet" && D) render();
+  }).catch(function(){});
+}
 function price(t){ return BR.pm === "m" ? t.m : t.p; }
 var SECS = [["mechanical","Powertrain and suspension"],["exterior","Exterior"],["interior","Interior and tech"],["safety","Safety and security"],["dimensions","Dimensions and capacities"],["warranty","Limited warranty"]];
 var ALIAS = { coverage:["warranty"], carplay:["carplay","apple"], bluetooth:["bluetooth"], leather:["leather"], mileage:["mpg"], economy:["mpg","economy"], fuel:["fuel","mpg"], engine:["engine","cylinder","valvetrain","compressor","horsepower","torque"], hp:["hp","horsepower"], power:["horsepower","hp","torque"], tow:["tow"], seats:["seat"], seating:["seat"], screen:["touchscreen","screen","display","uconnect"], sunroof:["sunroof","moonroof","skyroof","open air"], wheels:["wheel"], tires:["tire"], size:["length","width","height","wheelbase"], dimensions:["length","width","height","wheelbase","legroom","headroom"], cargo:["cargo"], price:["price"] };
@@ -318,6 +351,7 @@ function viewSheet(){
   h += '<input class="filter" id="tf" type="search" placeholder="Search this trim: heated seats, towing, wheels, warranty…" aria-label="Search this trim"></div>';
   var tiles = [["Engine", engine(v,i)], ["Horsepower", g(v,"Horsepower (hp)",i)], ["Torque", g(v,"Torque (lb.-ft.)",i)], ["Fuel economy", mpg(v,i) + (g(v,"Fuel economy - combined (mpg)",i) ? " (" + g(v,"Fuel economy - combined (mpg)",i) + " comb.)" : "")], ["Drive", g(v,"Drive type",i)], ["Towing", g(v,"Towing capacity (lbs.)",i) ? num(g(v,"Towing capacity (lbs.)",i)) + " lb" : ""], ["Payload", g(v,"Payload (lbs.)",i) ? num(g(v,"Payload (lbs.)",i)) + " lb" : ""], ["GVWR", g(v,"Gross vehicle weight rating (GVWR) (lbs.)",i) ? num(g(v,"Gross vehicle weight rating (GVWR) (lbs.)",i)) + " lb" : ""], ["Pickup box", g(v,"Pickup box cargo volume (cu.ft.)",i) ? g(v,"Pickup box cargo volume (cu.ft.)",i) + " cu ft" : ""], ["Cargo", g(v,"Interior cargo volume (cu.ft.)",i) ? g(v,"Interior cargo volume (cu.ft.)",i) + " cu ft" : ""], ["Seats", g(v,"Seating capacity",i)]];
   h += '<div class="tiles">' + tiles.filter(function(x){ return x[1]; }).map(function(x){ return '<div class="tile"><div class="l">' + x[0] + '</div><div class="v">' + esc(x[1]) + "</div></div>"; }).join("") + "</div>";
+  h += perfBlock(v, t);
   var nu = nextUp(v, i);
   h += '<div class="actions">' + (nu > -1 ? '<button class="btn" data-step="' + nu + '">What is the step up? <span class="pn">+' + money(price(v.trims[nu]) - price(t)) + ' to ' + esc(trimName(v, v.trims[nu])) + '</span></button>' : "") + '<button class="btn sec2" data-go="pickcmp">Compare with another trim</button></div>';
   var hid = 0; SECS.forEach(function(sc){ hid += secRows(v, i, sc[0], "", false).hidden; });
@@ -716,7 +750,7 @@ function render(){
     $("main").innerHTML = (q ? '<p class="muted">Pick a brand first, or start with a model name like "Compass" or "Charger".</p>' : "") + viewBrands(); window.scrollTo(0, 0); return;
   }
   if (!D) return;
-  if (q) h = viewAsk(q);
+  if (q) h = crumbs(["Search results"], "clearq") + viewAsk(q);
   else if (S.view === "home") h = viewHome();
   else if (S.view === "model") h = viewModel();
   else if (S.view === "sheet") h = viewSheet();
@@ -744,6 +778,7 @@ document.addEventListener("click", function(e){
   else if (el.dataset.cmp){ S.via = false; S.c2 = -1; S.ci = +el.dataset.cmp; S.view = "compare"; S.all = false; }
   else if (el.dataset.full){ S.full = !S.full; el.setAttribute("aria-pressed", S.full); el.textContent = S.full ? "Hide empty rows" : el.dataset.lbl; var vv = vehicle(S.name, S.year); $("sheetbody").innerHTML = sheetBody(vv, S.ti, ($("tf").value || "").trim().toLowerCase()); return; }
   else if (el.dataset.diff){ S.all = el.dataset.diff === "1"; var y0 = window.scrollY; render(); window.scrollTo(0, y0); return; }
+  else if (el.dataset.go === "clearq"){ S.q = ""; $("q").value = ""; }
   else if (el.dataset.go){ S.view = el.dataset.go; if (S.view === "home") { S.q = ""; $("q").value = ""; } }
   render();
 });
@@ -760,6 +795,7 @@ document.addEventListener("input", function(e){
   var fb = $("fullbtn"); if (fb) fb.parentNode.style.display = fv ? "none" : "";
 });
 
+loadPerf();
 (function(){
   var m = decodeURIComponent(location.hash.slice(1)).split("/");
   if (m[0] && BRANDS[m[0]]){ if (m[1]) PENDING = { name: m[1], year: m[2] || 0 }; pickBrand(m[0]); }
