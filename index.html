@@ -233,7 +233,7 @@ function photoUrl(v, t){
   var key = t.id.indexOf(v.id) === 0 ? t.id.slice(v.id.length) : t.id, s = e.t[key]; if (!s) return "";
   var p = s.split("."), cl = key.split("_"), rest = p.slice(2).join(".");
   return "https://" + IMG.hosts[k] + "/mediaserver/iris?client=" + e.c + "&market=" + e.m + "&brand=" + e.b + "&vehicle=" + e.v +
-    "&paint=" + p[0] + "&fabric=" + p[1] + "&sa=" + cl[0].slice(0, -1) + "," + cl[1] + "," + rest + "&pov=fronthero&width=800&height=450";
+    "&paint=" + p[0] + "&fabric=" + p[1] + "&sa=" + cl[0].slice(0, -1) + "," + cl[1] + "," + rest + "&pov=fronthero&width=640&height=360";
 }
 function photoBlock(v, t){
   var u = photoUrl(v, t); if (!u) return "";
