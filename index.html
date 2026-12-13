@@ -237,7 +237,7 @@ function photoUrl(v, t){
 }
 function photoBlock(v, t){
   var u = photoUrl(v, t); if (!u) return "";
-  return '<figure class="photo"><img src="' + esc(u) + '" alt="' + esc(v.year + " " + title(t.n)) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"><figcaption>Photo from the brand site. Paint and equipment may differ from this trim.</figcaption></figure>';
+  return '<figure class="photo"><img src="' + esc(u) + '" alt="' + esc(v.year + " " + title(t.n)) + '" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"><figcaption>Photo from the brand site. Paint and equipment may differ from this trim.</figcaption></figure>';
 }
 function loadImgs(){
   fetch("data-images.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
