@@ -107,6 +107,8 @@ details.sec { background: var(--surface); border: 1px solid var(--line); border-
 details.sec > summary { cursor: pointer; padding: 14px 16px; font-family: var(--font-display); font-weight: 700; font-size: 21px; display: flex; justify-content: space-between; list-style-position: inside; }
 details.sec > summary .n { color: var(--muted); font-family: var(--font-body); font-weight: 500; font-size: 14px; }
 .sec .in { padding: 0 16px 14px; }
+.pcin { margin-top:4px; font-size:13px; font-weight:400; } .pcin summary { color: var(--accent, #2a6ef5); cursor:pointer; } .pcin ul { margin:6px 0 2px; padding-left:18px; color: var(--muted); } .pknote { font-size: 13px; margin: 2px 0 6px; }
+.sec h4 .n { color: var(--muted); font-weight: 500; letter-spacing: 0; }
 .sec h4 { margin: 14px 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .row:first-of-type { border-top: 0; }
@@ -296,6 +298,7 @@ function num(x){ var n = parseFloat(String(x).replace(/,/g,"")); return isNaN(n)
 function fmtV(d, x){ if (x === "" || x === undefined) return x; if (/^Engine liters/.test(d) && /^\d+$/.test(x)) return x + ".0"; if (/^\d{4,}$/.test(x)) return Number(x).toLocaleString("en-US"); return x; }
 function std(p){ return p && p.indexOf("*") > -1; }
 function priceOf(p){ var m = /:(\d+)$/.exec(p||""); return m ? +m[1] : 0; }
+function amtOf(p){ var m = /:(-?\d+)$/.exec(p||""); return m ? +m[1] : 0; }
 
 /* ---------- views ---------- */
 function crumbs(parts, back){
@@ -401,7 +404,18 @@ function sheetBody(v, i, f){
     if (std(x) || x.charAt(0) === "S") st.push(p[0]); else op.push([p[0], x]);
   });
   if (st.length) h += '<details class="sec s-standard"' + (f ? " open" : "") + ">" + secHead("standard", "Standard and included equipment", st.length) + '<div class="in"><div class="chips mini">' + st.map(function(n){ return '<span class="chip">' + esc(n) + "</span>"; }).join("") + "</div></div></details>";
-  if (op.length) h += '<details class="sec s-options"' + (f ? " open" : "") + ">" + secHead("options", "Available options and packages", op.length) + '<div class="in">' + op.map(function(x){ var p = priceOf(x[1]); return '<div class="row"><div class="k">' + esc(x[0]) + '</div><div class="vv">' + (p ? "+" + money(p) : "No charge") + "</div></div>"; }).join("") + "</div></details>";
+  if (op.length){
+    var ex = [], nc = [], cr = [];
+    op.forEach(function(x){ var a = amtOf(x[1]); if (a < 0) cr.push([x[0], a]); else if (a > 0) ex.push([x[0], a]); else nc.push([x[0], 0]); });
+    var oh = '<p class="muted pknote">This shows what can be ordered on this trim. It cannot tell what is on one specific vehicle, so check the window sticker or the VIN for that.</p>';
+    var PCM = {}; if (v.pc) v.pc.p.forEach(function(p){ var li = p[1][i]; if (li >= 0) PCM[p[0]] = v.pc.l[li].map(function(k){ return v.pc.n[k]; }); });
+         var inside = function(n){ var l = PCM[n]; return l ? '<details class="pcin"><summary>What\u2019s inside (' + l.length + ')</summary><ul>' + l.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></details>' : ''; };
+         var blk = function(title, list, fmt){ return list.length ? "<h4>" + title + ' <span class="n">' + list.length + "</span></h4>" + list.map(function(x){ return '<div class="row"><div class="k">' + esc(x[0]) + inside(x[0]) + '</div><div class="vv">' + fmt(x[1]) + "</div></div>"; }).join("") : ""; };
+    oh += blk("Optional, extra cost", ex, function(a){ return "+" + money(a); });
+    oh += blk("Choices at no extra charge", nc, function(){ return "No extra charge"; });
+    oh += blk("Credits and discounts", cr, function(a){ return "\u2212" + money(-a) + " credit"; });
+    h += '<details class="sec s-options"' + (f ? " open" : "") + ">" + secHead("options", "Available options and packages", op.length) + '<div class="in">' + oh + "</div></details>";
+  }
   if (!h) h = '<div class="empty">Nothing on this trim matches that. Try one word, like "warranty", "heated" or "wheels".</div>';
   return h;
 }
