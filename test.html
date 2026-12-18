@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" id="tc" content="#243782">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one-column, phone-first. Sticky ask bar on top, then model -> trim -> spec sheet, with a trim-vs-trim compare view. */
+:root {
+  --bg: #f3f2ed;
+  --surface: #ffffff;
+  --ink: #1a1c1e;
+  --muted: #5b6166;
+  --line: #d9d7cf;
+  --brand: #243782;
+  --accent: #243782;
+  --accent-ink: #ffffff;
+  --soft: #e3e7f4;
+  --warn: #8a5a00;
+  --warn-bg: #fbf1d8;
+  --diff: #fff4cf;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+html[data-tb="jeep"] { --brand: #1e4544; --accent: #1e4544; --soft: #dde9e6; }
+html[data-tb="ram"] { --brand: #880d00; --accent: #880d00; --soft: #f3e0dd; }
+html[data-tb="dodge"] { --brand: #d50000; --accent: #d50000; --soft: #fbe0e0; }
+html[data-tb="chrysler"] { --brand: #063e77; --accent: #063e77; --soft: #dce8f3; }
+html[data-tb="alfa"] { --brand: #ba0816; --accent: #ba0816; --soft: #f8dfe1; }
+html[data-tb="fiat"] { --brand: #a6192e; --accent: #a6192e; --soft: #f6e1e4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131613; --surface: #1c201b; --ink: #ecebe5; --muted: #a3aaa0; --line: #2f352d;
+    --accent: #a9c48f; --accent-ink: #14190f; --soft: #262d22; --warn: #f0c36a; --warn-bg: #3a2f14; --diff: #3a3414;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131613; --surface: #1c201b; --ink: #ecebe5; --muted: #a3aaa0; --line: #2f352d;
+  --accent: #a9c48f; --accent-ink: #14190f; --soft: #262d22; --warn: #f0c36a; --warn-bg: #3a2f14; --diff: #3a3414;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --accent: #9fb0ee; --accent-ink: #0d1530; --soft: #232a45; }
+  html[data-tb="jeep"]:not([data-theme="light"]) { --accent: #86c2ae; --accent-ink: #0b1f1d; --soft: #1f302d; }
+  html[data-tb="ram"]:not([data-theme="light"]) { --accent: #ee7f6e; --accent-ink: #2a0904; --soft: #36201d; }
+  html[data-tb="dodge"]:not([data-theme="light"]) { --accent: #ff7070; --accent-ink: #2a0606; --soft: #381d1d; }
+  html[data-tb="chrysler"]:not([data-theme="light"]) { --accent: #77b6f0; --accent-ink: #06182c; --soft: #1b2a3a; }
+  html[data-tb="alfa"]:not([data-theme="light"]) { --accent: #ff7580; --accent-ink: #2a0508; --soft: #3a1d20; }
+  html[data-tb="fiat"]:not([data-theme="light"]) { --accent: #f08090; --accent-ink: #2a0610; --soft: #381d22; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 56px; }
+header.top { transition: top .22s ease; position: sticky; top: 0; z-index: 10; background: var(--brand); color: #fff; padding: 12px 16px 12px; margin: 0 -16px; border-bottom: 0; }
+.brandrow { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; line-height: 1.1; }
+.stamp { font-size: 12.5px; color: rgba(255,255,255,.8); }
+.opt.bt { color: #fff; border: 0; border-left: 10px solid rgba(255,255,255,.35); }
+.opt.bt .s { color: rgba(255,255,255,.85); }
+.opt.bt .t { font-size: 26px; }
+.ask { margin-top: 8px; display: flex; gap: 8px; }
+.ask input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.ask button { font: 600 15px var(--font-body); padding: 0 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
+input:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.crumbs { flex-wrap: nowrap !important; transition: top .22s ease; position: sticky; top: var(--hv, 112px); z-index: 9; background: var(--bg); margin: 0 -16px 6px; padding: 10px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.totop { position: fixed; right: 16px; bottom: 20px; z-index: 20; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+.totop.show { opacity: 1; pointer-events: auto; transform: none; }
+.back { font: 600 14px var(--font-body); background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--ink); cursor: pointer; }
+h2.q { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; margin: 10px 0 12px; text-wrap: balance; }
+.pills { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+.pill { font: 600 15px var(--font-body); padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.list { display: grid; gap: 10px; }
+.opt { text-align: left; width: 100%; font: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; }
+.opt:active { background: var(--soft); }
+.opt .t { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.15; }
+.opt .s { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.opt .p { font-family: var(--font-display); font-size: 20px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.group { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 2px; }
+.hero { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 14px 16px; }
+.hero h2 { font-family: var(--font-display); font-size: 30px; line-height: 1.05; margin: 0 0 4px; text-wrap: balance; }
+.hero .price { font-family: var(--font-display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hero .pn { font-size: 13px; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.photo { margin: 12px 0 4px; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); }
+.photo figcaption { font-size: 12px; color: var(--muted); padding: 6px 12px 8px; }
+.perf { margin: 14px 0 4px; }
+.perf .ph { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin-bottom: -4px; }
+.perf .tiles { margin: 8px 0; }
+.perf .pn a { color: inherit; text-decoration: underline; }
+.tg { font-family: var(--font-body, inherit); font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.tile .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.tile .v { font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+.btn { font: 600 15px var(--font-body); padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.btn.alt { background: var(--surface); color: var(--ink); border-color: var(--line); }
+details.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+details.sec > summary { cursor: pointer; padding: 14px 16px; font-family: var(--font-display); font-weight: 700; font-size: 21px; display: flex; justify-content: space-between; list-style-position: inside; }
+details.sec > summary .n { color: var(--muted); font-family: var(--font-body); font-weight: 500; font-size: 14px; }
+.sec .in { padding: 0 16px 14px; }
+.pcin { margin-top:4px; font-size:13px; font-weight:400; } .pcin summary { color: var(--accent, #2a6ef5); cursor:pointer; } .pcin ul { margin:6px 0 2px; padding-left:18px; color: var(--muted); } .pknote { font-size: 13px; margin: 2px 0 6px; }
+.sec h4 .n { color: var(--muted); font-weight: 500; letter-spacing: 0; }
+.sec h4 { margin: 14px 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.row:first-of-type { border-top: 0; }
+.row .k { color: var(--muted); }
+.row .vv { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.row.c3 { grid-template-columns: 1.2fr 1fr 1fr; }
+.row.c4 { grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 8px; font-size: 14px; }
+.row.diff .vv { background: var(--diff); border-radius: 4px; padding: 0 4px; }
+.mini { margin: 4px 0 12px; }
+.filter { width: 100%; font: inherit; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); margin: 10px 0 0; }
+.filter { border-color: var(--accent); border-width: 2px; padding: 12px 14px; font-size: 16px; margin-top: 12px; }
+.pills.sm { margin: 8px 0 0; }
+.pills.sm .pill { font-size: 13.5px; padding: 6px 12px; }
+.sec.s-mechanical { --sc: #b45309; } .sec.s-exterior { --sc: #1d6fa5; } .sec.s-interior { --sc: #7c3aed; } .sec.s-safety { --sc: #15803d; }
+.sec.s-dimensions { --sc: #0f766e; } .sec.s-warranty { --sc: #5b6472; } .sec.s-standard { --sc: #be123c; } .sec.s-options { --sc: #4338ca; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sec.s-mechanical { --sc: #f0a35c; } :root:not([data-theme="light"]) .sec.s-exterior { --sc: #6cb4e8; } :root:not([data-theme="light"]) .sec.s-interior { --sc: #b79bf5; } :root:not([data-theme="light"]) .sec.s-safety { --sc: #6fd08a; } :root:not([data-theme="light"]) .sec.s-dimensions { --sc: #5dd0c4; } :root:not([data-theme="light"]) .sec.s-warranty { --sc: #aab3c0; } :root:not([data-theme="light"]) .sec.s-standard { --sc: #f27a94; } :root:not([data-theme="light"]) .sec.s-options { --sc: #9aa0f5; } }
+:root[data-theme="dark"] .sec.s-mechanical { --sc: #f0a35c; } :root[data-theme="dark"] .sec.s-exterior { --sc: #6cb4e8; } :root[data-theme="dark"] .sec.s-interior { --sc: #b79bf5; } :root[data-theme="dark"] .sec.s-safety { --sc: #6fd08a; } :root[data-theme="dark"] .sec.s-dimensions { --sc: #5dd0c4; } :root[data-theme="dark"] .sec.s-warranty { --sc: #aab3c0; } :root[data-theme="dark"] .sec.s-standard { --sc: #f27a94; } :root[data-theme="dark"] .sec.s-options { --sc: #9aa0f5; }
+details.sec[class*="s-"] { border-left: 7px solid var(--sc); }
+details.sec[class*="s-"] > summary { align-items: center; gap: 10px; }
+details.sec[class*="s-"] > summary .si { display: inline-flex; width: 34px; height: 34px; border-radius: 9px; align-items: center; justify-content: center; background: var(--sc); color: #fff; flex: none; }
+details.sec[class*="s-"] > summary .stt { flex: 1; line-height: 1.15; }
+details.sec[class*="s-"][open] { background: color-mix(in srgb, var(--sc) 5%, var(--surface)); }
+.crumbs .ct { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+details.sec[class*="s-"][open] > summary { padding: 7px 12px; font-size: 18px; }
+details.sec[class*="s-"][open] > summary .si { width: 28px; height: 28px; border-radius: 8px; }
+details.sec[class*="s-"][open] > summary .si svg { width: 17px; height: 17px; }
+details.sec[class*="s-"][open] > summary { position: sticky; top: var(--stk, 190px); z-index: 6; background: color-mix(in srgb, var(--sc) 16%, var(--surface)); border-radius: 8px 12px 0 0; border-bottom: 2px solid var(--sc); }
+details.sec[class*="s-"] details.grp > summary { color: var(--sc); }
+details.sec[class*="s-"] details.grp { border-top-color: color-mix(in srgb, var(--sc) 30%, var(--line)); }
+details.grp { border-top: 1px solid var(--line); }
+details.grp:first-child { border-top: 0; }
+details.grp > summary { cursor: pointer; padding: 11px 0; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); font-weight: 700; display: flex; justify-content: space-between; list-style-position: inside; }
+details.grp > summary .n { color: var(--muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13.5px; padding: 4px 10px; border-radius: 999px; background: var(--soft); }
+.chip.o { background: var(--surface); border: 1px solid var(--line); }
+.note { margin: 12px 0; padding: 10px 12px; background: var(--warn-bg); color: var(--warn); border-radius: 8px; font-size: 14px; }
+.ans { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+.ans .a { font-weight: 600; }
+.ans .vals { margin-top: 4px; font-size: 15px; }
+.homebtn { display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; }
+.hometitle { all: unset; cursor: pointer; color: #fff; }
+.muted { color: var(--muted); font-size: 14px; }
+.empty { padding: 20px 0; color: var(--muted); }
+footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
+.step { background: var(--soft); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+.step .sh { font-family: var(--font-display); font-weight: 600; font-size: 19px; }
+.step .sd { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; }
+.step h4 { margin: 10px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.step p { margin: 6px 0; font-size: 15px; }
+.chip.g { background: #dff1df; color: #14501c; }
+.chip.l { background: #f6dede; color: #7a1a1a; }
+.btn.sec2 { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
+.up { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--line); }
+.tag { flex: none; min-width: 78px; text-align: center; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 3px 6px; border-radius: 6px; background: var(--surface); color: var(--accent); }
+.up .un { font-weight: 500; line-height: 1.25; }
+.up .uc { font-size: 13px; color: var(--muted); }
+.best { font-weight: 700; color: var(--accent); background: var(--surface); border-radius: 4px; padding: 0 4px; }
+.more { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.more summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.more .n { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.cmphead.c4 { grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 8px; font-size: 15px; }
+.cmphead { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; font-family: var(--font-display); font-weight: 600; font-size: 18px; padding: 8px 0; border-bottom: 2px solid var(--line); }
+@media (max-width: 420px) { h2.q { font-size: 27px; } .row { grid-template-columns: 1fr 1fr; } }
+</style>
+<style>.brandrow{position:relative;padding-right:114px}#mode{position:absolute;right:0;top:0;color:white;background:#ffffff16;border:1px solid #ffffff52;border-radius:12px;font:600 13px system-ui;padding:8px;cursor:pointer;min-height:38px}
+.fresh{--bg:#f3f6fa;--ink:#11283f;--muted:#506478;--surface:white;--line:#d9e2ea;--brand:#112a44;--accent:#105d64;--accent-ink:white;--soft:#e1f2f0;--diff:#fff4cf;--warn-bg:#fff6dd;--warn:#785300;--font-body:system-ui,sans-serif;--font-display:system-ui,sans-serif;color-scheme:light}
+.fresh .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.fresh .brandrow{min-height:38px;justify-content:center}.fresh .hometitle{font:760 23px system-ui;letter-spacing:-1px}.fresh .ask{background:white;border-radius:13px;align-items:center;padding:0 12px;color:#496479}.fresh .ask input{border:0;padding-left:9px;font-size:16px}.fresh #clear,body:not(.fresh) #dock,body:not(.fresh) .lens{display:none}
+.fresh .opt{border-radius:16px;box-shadow:0 2px 4px #132a4107;padding:13px 12px;gap:10px;overflow-wrap:anywhere}.fresh .opt.bt{background:white!important;border:1px solid var(--line);color:var(--ink);min-height:76px}.fresh .opt.bt .s{color:var(--muted);font-size:13px}.fresh .opt.bt>div{flex:1}.fresh .opt .t{font:720 17px/1.23 system-ui;letter-spacing:-.4px}.fresh .bt .t{font-size:19px}.fresh .opt .p{font:650 15px system-ui;white-space:normal;text-align:right}.fresh .bt:after,.fresh [data-model]:after{content:'›';color:#788fa1;font-size:25px}.fresh .vehicleArt{width:clamp(99px,30vw,152px);aspect-ratio:16/9;object-fit:contain;flex:none;display:block}.fresh .opt.bt{padding:10px 12px 10px 8px;gap:9px;border-left:4px solid var(--mark);min-height:82px}.fresh .bt:not(:has(img)){padding-left:16px}.fresh .bt .s{line-height:1.35}.fresh .bt>div{min-width:0}@media(max-width:380px){.fresh .opt.bt{gap:6px;padding-right:8px}.fresh .vehicleArt{width:29vw}}.fresh h2.q{font:740 23px/1.22 system-ui;letter-spacing:-.8px;margin:14px 0}.fresh .hero h2{font:730 22px/1.2 system-ui}.fresh .pill,.fresh .back,.fresh .btn{min-height:44px}.fresh .tile .v{font-size:17px}.fresh .row,.fresh .cmphead,.fresh .tile{overflow-wrap:anywhere}.fresh .totop{bottom:calc(86px + env(safe-area-inset-bottom))}
+#dock{display:flex;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);background:white;padding:6px 6px calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:30}
+#dock button{background:white;border:0;color:#526579;flex:1;min-height:53px;font:620 12px system-ui;cursor:pointer;border-radius:12px}#dock .active{background:#e3f4f0;color:#006961}#dock svg{display:block;margin:0 auto 3px}.helper{font-size:13px;color:var(--muted);margin:8px 0 14px}.quick{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.quick button{font-size:14px;padding:8px 11px}.fresh .filter{font-size:16px}.fresh .list{grid-template-columns:minmax(0,1fr);gap:8px}.fresh .opt:hover{background:#edf7f7!important}.fresh .crumbs{padding-block:5px}.fresh .row>*,.fresh .cmphead>*{min-width:0;white-space:normal}.fresh .photo{max-width:100%}.fresh .stamp:empty{display:none}
+</style><style>.crumbs .back{flex:none;min-height:44px;white-space:nowrap}.crumbs .homebtn{display:inline-flex;gap:6px;color:white;background:#105d64;border:1px solid #105d64;padding:0 13px}.crumbs .ct{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crumbs .homebtn:active{background:#103c59}</style></head>
+<body class="fresh">
+<div class="wrap">
+  <header class="top">
+    <div class="brandrow"><h1><button class="hometitle" data-go="brands" aria-label="All brands">Field Guide</button></h1><div class="stamp" id="stamp"></div></div>
+    <form class="ask" id="askform" autocomplete="off">
+      <input id="q" type="search" placeholder="Find a model or trim: Compass Limited towing, Charger Scat Pack, 1500 Laramie" aria-label="Ask about a model or trim">
+      <button type="button" id="clear" aria-label="Clear search">Clear</button>
+    </form>
+  </header>
+  <nav id="dock"></nav><main id="main"><div class="empty">Loading trim data…</div></main>
+  <footer id="foot"></footer>
+  <button class="totop" id="totop" aria-label="Back to top" title="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</div>
+
+<style>
+.guideChooser{margin:14px 0 8px}.chooseBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.chooseBar strong{font-size:17px;line-height:1.2}.flatToggle,.trailBack{background:none;border:none;color:#105d64;min-height:44px;font:650 14px system-ui;cursor:pointer;text-align:right;padding:4px}.trailBack{text-align:left;border-radius:9px;background:#e1f2f0;padding:8px 12px;margin-top:6px}.guideChooser input.filter{margin:0;width:100%;background:white;color:#102740;border:1px solid #bdccd7;padding:11px 12px;border-radius:12px}.matchCount{font-size:13px;color:#526579;margin:8px 0}.fresh .opt.family{border-left:4px solid #15746c}.fresh .family .p{font-size:14px;color:#105d64;flex-shrink:0;max-width:40%}.fresh .list .opt .p{flex-shrink:0;white-space:nowrap;overflow-wrap:normal}.fresh .list .opt.family .p{white-space:normal;min-width:75px}.fresh .family .s{line-height:1.45}.fresh .opt .t{overflow-wrap:anywhere}
+</style><style>
+.featurePanel{margin:12px 0;background:white;padding:12px;border:1px solid #cad9e2;border-radius:14px;color:#102740}.hero .featurePanel{border:0;padding:0}.featureTitle,.topics,.specLine{display:flex;align-items:center;justify-content:space-between;gap:6px}.featureTitle{font-weight:720;letter-spacing:-.3px}.featurePanel button:not(.btn){background:#e6f3f2;color:#095d60;border:0;font:650 14px system-ui;cursor:pointer;border-radius:10px;min-height:44px;padding:5px 8px}.featurePanel .topics{margin-top:8px}.topics button{flex:1}.topics button[aria-pressed=true]:not(.btn){background:#105d64;color:white}.featurePanel .filter{font-size:16px;padding:11px 8px;margin-top:6px}.featurePanel input::placeholder{font-size:14px}.featureHits{font-size:15px;overflow-wrap:anywhere}.featureHits h3{font:700 16px system-ui;color:#105d64;margin:18px 0 6px}.specLine,.featureHits li{border-top:1px solid #dfebef;padding:9px 0}.specLine b{text-align:right}.featureHits ul{padding:0;list-style:none;margin:0}.featureHits details{border-top:1px solid #deeaed}.featureHits summary{display:list-item;font:650 15px system-ui;cursor:pointer;padding:13px 0}.featureHits small{display:block;font:400 14px system-ui;color:#445c70;margin:5px 0 0 14px}.featureHits p{font-size:13px;color:#506478}.featureMode>.featurePanel~*,.featureMode>.hero~*,.featureMode .hero>.featurePanel~*{display:none!important}.featureHits .btn{width:100%;margin:10px 0}
+
+</style><script>
+function featureMatch(q,label,section='',value='',group=''){
+ const text=(label+' '+value).toLowerCase(),name=label.toLowerCase()
+ const f=q.toLowerCase().trim().replace(/\b(features?|equipment)\b/g,' ').replace(/[^a-z0-9+]+/g,' ').trim()||q.toLowerCase().trim()
+ if(/^(wheels?|rims?|wheel sizes?)$/.test(f))return /\b(wheels?|rims?)\b/.test(name)&&!/(steering|flywheel|wheelbase|wheel well|wheel arch|wheelhouse|traction control|wheel drive|wheel disc|wheel brakes|wheel independent|wheel abs|wheel mounted|wheel speed|wheel suspension|wheel anti|wheel brake|wheel alignment|wheel liners|wheel flare|wheel to wheel|wheel hitch)/.test(name)
+ if(/^(lights?|lighting|lamps?)$/.test(f))return /(light|lamp|high.beam|low.beam|turn signal)/.test(name)&&!/(lightweight|lighter|light duty|light gray|light grey)/.test(name)
+ if(/^(safety|safety and security|driver assist|driver assistance)$/.test(f))return section==='safety'||/air.?bag|safety|blind.spot|cross.path|cross.traffic|collision|lane (keep|departure|management)|pedestrian|emergency brak|adaptive cruise|park(sense|view| assist)|backup camera|rear.view camera|stability control|traction control|anti.lock|tire pressure|child lock|side curtain|seat.?belt|driver (assist|attention)|traffic sign/.test(name)
+ if(/^head ?(lights?|lamps?)$/.test(f))return /head ?(light|lamp)|beam/.test(name)
+ const clean=x=>x.replace(/[^a-z0-9+]+/gi,' ').trim()
+ return fmatch(f,clean(text+' '+group+' '+secLabel(section)))||fmatch(q.toLowerCase(),text+' '+group)
+}
+function featureData(v,i,q){
+ const specs=[],included=[],options=[],packages=[]
+ for(const r of v.rows){
+   const x=val(r,i)
+   if(x==null||x===''||!featureMatch(q,r[2],r[0],x,r[1]))continue
+   specs.push([r[2],String(fmtV(r[2],x))])
+ }
+ for(const p of v.pk){
+   const code=p[1][i]
+   if(!code||!featureMatch(q,p[0]))continue
+   if(incl(code))included.push(p[0])
+   else options.push(p[0]+(amtOf(code)>0?' (+'+money(amtOf(code))+')':''))
+ }
+ if(v.pc)for(const p of v.pc.p){
+   const ix=p[1][i]
+   if(ix==null||ix<0)continue
+   const matches=v.pc.l[ix].map(n=>v.pc.n[n]).filter(x=>x&&featureMatch(q,x))
+   if(matches.length)packages.push(p[0]+' · '+matches.join(', '))
+ }
+ return {specs,included:[...new Set(included)],options:[...new Set(options)],packages}
+}
+function featureHTML(d){
+ let html=''
+ if(d.specs.length)html+='<h3>Specifications</h3>'+d.specs.map(([k,x])=>'<div class="specLine"><span>'+esc(k)+'</span><b>'+esc(x)+'</b></div>').join('')
+ for(const [k,label] of [['included','Standard or included'],['options','Available options'],['packages','Listed in packages']]){
+   if(d[k].length)html+='<h3>'+label+'</h3><ul>'+d[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+ }
+ return html
+}
+function featurePanel(){
+ if(!D||!BR||!S.name)return
+ const trim=$('tf'),main=$('main'),v=vehicle(S.name,S.year)
+ if(!v||(!trim&&(S.q||!['model','years'].includes(S.view)||comparing)))return
+ const panel=document.createElement('section')
+ panel.className='featurePanel'
+ const label=trim?'Search this trim':'Search '+S.name+' features'
+ panel.innerHTML='<div class="featureTitle"><label for="featureQuery">'+esc(label)+'</label><button type="button" hidden>Clear</button></div><div class="slot"></div><div class="topics">'+['Wheels','Lights','Safety'].map(x=>'<button type="button" aria-pressed="false">'+x+'</button>').join('')+'</div><div class="featureHits"></div>'
+ let input=trim||document.createElement('input')
+ if(trim){trim.before(panel);panel.querySelector('label').htmlFor='tf'}
+ else{main.querySelector('.crumbs').after(panel);input.id='featureQuery';input.type='search';input.className='filter'}
+ input.setAttribute('aria-label',label);input.placeholder='Try wheels, lights or safety features'
+ panel.querySelector('.slot').append(input)
+ const clear=panel.querySelector('.featureTitle button'),hits=panel.querySelector('.featureHits')
+ let timer
+ function show(){
+   if(!panel.isConnected)return
+   const q=input.value.trim()
+   clear.hidden=!q;hits.replaceChildren()
+   main.classList.toggle('featureMode',!!q)
+   for(const b of panel.querySelectorAll('.topics button'))b.setAttribute('aria-pressed',String(b.textContent.toLowerCase()===q.toLowerCase()))
+   if(!q)return
+   const empty='<p>No matching entry in this catalog. Try a different term or clear the search to browse.</p>'
+   if(trim){
+     hits.innerHTML=featureHTML(featureData(v,S.ti,q))||empty
+   }else{
+     const years=S.view==='years'?Object.keys(models()[S.name]).sort().reverse():[S.year]
+     let count=0
+     for(const y of years){
+       const car=vehicle(S.name,y),section=document.createElement('div')
+       const selected=guideState.get([car.id,'model','','',''].join('|'))
+       const path=S.view==='model'&&selected&&!selected.all&&!selected.q?selected.path:[]
+       if(path.length){const msg=document.createElement('p');msg.textContent='Searching '+path.filter((s,i)=>path[i-1]!==s).join(' › ');hits.append(msg)}
+       for(const x of sortedTrims(car)){
+         if(path.length&&!path.every((s,j)=>configPath(car,x.i)[j]===s))continue
+         const d=featureData(car,x.i,q)
+         if(!Object.values(d).some(a=>a.length))continue
+         count++
+         const item=document.createElement('details'),sum=document.createElement('summary')
+         sum.textContent=title(x.t.n)||'Trim not listed'
+         const desc=document.createElement('small')
+         const positive=d.specs.find(a=>!FILLER.test(a[1]))
+         desc.textContent=(positive?positive.join(' · '):d.included[0]||d.options[0]||d.packages[0]||d.specs[0].join(' · '))
+         sum.append(desc);item.append(sum)
+         item.ontoggle=()=>{if(!item.open||item.children.length>1)return
+           const body=document.createElement('div');body.innerHTML=featureHTML(d)
+           const link=document.createElement('button');link.className='btn';link.textContent='Open this trim'
+           link.onclick=()=>{S.year=+y;S.ti=x.i;S.view='sheet';S.from='model';S.c2=-1;render();if($('tf')){$('tf').value=q;$('tf').dispatchEvent(new Event('input',{bubbles:true}))}}
+           body.append(link);item.append(body)}
+         section.append(item)
+       }
+       if(section.children.length){const head=document.createElement('h3');head.textContent=y+' · '+section.children.length+' with catalog entries';hits.append(head,section)}
+     }
+     if(!count)hits.insertAdjacentHTML('beforeend',empty)
+     else hits.insertAdjacentHTML('afterbegin','<p>Tap a configuration for details. Results include items listed as “No.”</p>')
+   }
+   hits.insertAdjacentHTML('beforeend','<p class="helper">Verify installed equipment on the window sticker.</p>')
+ }
+ input.oninput=e=>{e.stopPropagation();clearTimeout(timer);if(!input.value||trim)show();else timer=setTimeout(show,120)}
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur();show()}}
+ clear.onclick=()=>{input.value='';show()}
+ for(const b of panel.querySelectorAll('.topics button'))b.onclick=()=>{input.value=input.value===b.textContent?'':b.textContent;show()}
+}
+
+</script><script>
+const guideState=new Map()
+function configPath(v,i){
+ const t=v.trims[i], name=v.name,raw=t.n.toUpperCase().replace(/[®™]/g,'').trim()
+ let n=raw.startsWith(name.toUpperCase()+' ')?raw.slice(name.length+1):raw===name.toUpperCase()?'':raw
+ let drive=(raw.match(/\b(4X4|4X2|EAWD|AWD|FWD|RWD)\b/)||[])[0]||({'Front-wheel':'FWD','Rear-wheel':'RWD','All-wheel':'AWD'})[g(v,'Drive type',i)]||''
+ let path=[], add=x=>{if(x&&x!==path.at(-1))path.push(x)}
+ if(name==='Grand Cherokee'||name==='Grand Wagoneer'){
+   const long=/^(L|LONG WHEELBASE)\b/.test(n)
+   add(name==='Grand Cherokee'?(long?'Grand Cherokee L · 3 rows':'Grand Cherokee · 2 rows'):(long?'Long wheelbase':'Standard wheelbase'))
+   n=n.replace(/^(L|LONG WHEELBASE)\b/,'').trim()
+ }
+ const door=n.match(/\b[24]-DOOR\b/)
+ if(door){add(door[0].replace('DOOR','door'));n=n.replace(door[0],'')}
+ if(name.startsWith('Ram ProMaster')){
+   const series=n.match(/^\d{4}/),roof=n.match(/(SUPER HIGH|HIGH|LOW|STANDARD) ROOF/),grade=n.match(/VANLIFE|TRADESMAN|SLT\+?/)
+   if(series)add(series[0]+' series')
+   if(roof){add(title(roof[0]));add(title(n.match(/CARGO VAN|WINDOW VAN/)?.[0]||''))}
+   else add(title(n.match(/CUTAWAY|PASSENGER|CARGO|WINDOW VAN|CHASSIS/)?.[0]||''))
+   const wb=n.match(/\d+" WB( EXT)?/)
+   if(wb)add(wb[0])
+   if(grade)add(title(grade[0]))
+ }else if(name.startsWith('Ram ')){
+   if(!raw)return ['Trim not listed'];add(title(lvl(t)))
+   add(title(raw.match(/(MEGA|CREW|REGULAR|QUAD) CAB/)?.[0]||''))
+   add(title(drive))
+   add(title(raw.split(/4X[24] /).at(-1)))
+ }else{
+   n=n.replace(/\b(4X4|4X2|EAWD|AWD|FWD|RWD)\b/g,'').replace(/\s+/g,' ').trim()
+   const family=n.match(/^(LAREDO|LIMITED|SUMMIT|SPORT|WILLYS|RUBICON|MOJAVE|LATITUDE|R\/T 392|R\/T|DAYTONA SCAT PACK|SCAT PACK|GT|SRT HELLCAT|INTENSA)\b/)
+   if(family)add(title(family[0]))
+   if(family&&family[0]===n)path.push(title(n));else add(n?title(n):name)
+   add(title(drive))
+ }
+ return path
+}
+function groupOptions(list,v){
+ const rows=[...list.querySelectorAll('[data-trim],[data-cmp],[data-c2]')].map(b=>{
+   const i=Number(b.dataset.trim??b.dataset.cmp??b.dataset.c2),path=configPath(v,i)
+   const full=title(v.trims[i].n)||'Trim not listed'
+   b.querySelector('.t').textContent=full
+   const drive=path.at(-1)
+   if(['FWD','RWD','AWD'].includes(drive)&&!full.includes(drive))b.querySelector('.t').append(' · '+drive)
+   return {i,b,path,search:[full,...path,b.textContent].join(' ').toLowerCase()}
+ }).sort((a,b)=>price(v.trims[a.i])-price(v.trims[b.i]))
+ if(!rows.length)return
+ let key=[v.id,S.view,S.q,S.view.startsWith('pick')?S.ti:'',S.view==='pickcmp3'?S.ci:''].join('|')
+ const state=guideState.get(key)||{path:[],all:false,q:''}
+ guideState.set(key,state)
+ const box=document.createElement('section')
+ box.className='guideChooser'
+ list.before(box)
+ box.innerHTML='<div class="chooseBar"><strong></strong><button type="button" class="flatToggle"></button></div><input type="search" class="filter" aria-label="Filter configurations" placeholder="Filter trims and configurations"><div class="trail"></div><div class="matchCount" aria-live="polite"></div>'
+ const toggle=box.querySelector('button'),filter=box.querySelector('input'),trail=box.querySelector('.trail'),count=box.querySelector('.matchCount')
+ filter.value=state.q
+ const back=list.closest('main').querySelector('.crumbs .back')
+ function reset(){state.path=[];state.q=filter.value='';state.all=false}
+ function up(){if(state.q){state.q=filter.value=''}else if(state.all)state.all=false;else {state.path.pop();while(state.path.length&&rows.filter(x=>state.path.every((p,j)=>x.path[j]===p)).length===rows.filter(x=>state.path.slice(0,-1).every((p,j)=>x.path[j]===p)).length)state.path.pop()}draw()}
+ if(back)back.onclick=e=>{if(state.path.length||state.all||state.q){e.stopPropagation();up()}}
+ function draw(){
+   list.replaceChildren();trail.replaceChildren()
+   const q=state.q.trim().toLowerCase()
+   let path=state.path,items=rows.filter(x=>path.every((p,j)=>x.path[j]===p))
+   if(!items.length){reset();return draw()}
+   if(q)items=rows.filter(x=>q.split(/\s+/).every(w=>x.search.includes(w)))
+   else if(state.all)items=rows
+   const plain=q||state.all||rows.length<4&&new Set(rows.map(x=>x.path[0])).size===rows.length
+   toggle.hidden=rows.length<4&&plain&&!state.all&&!q
+   toggle.textContent=q?'Clear filter':state.all?'Group configurations':'Show all configurations'
+   toggle.onclick=()=>{if(q){state.q=filter.value=''}else state.all=!state.all;draw()}
+   if(path.length&&!plain){
+     const prev=document.createElement('button');prev.className='trailBack';prev.textContent='‹ '+path.filter((x,i)=>path[i-1]!==x).join(' › ');prev.onclick=up;trail.append(prev)
+   }
+   let depth=path.length
+   while(items.length>1&&items[0].path[depth]&&items.every(x=>x.path[depth]===items[0].path[depth]))depth++
+   const groups=new Map()
+   for(let x of items){let k=x.path[depth]||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+   const grouped=!plain&&groups.size>1
+   const keys=[...groups.keys()]
+   let label='Choose a trim'
+   if(grouped){
+     if(keys.every(k=>k.includes(' rows')))label='Choose seating'
+     else if(keys.every(k=>k.includes('door')))label='Choose doors'
+     else if(keys.every(k=>k.includes('Cab')))label='Choose a cab'
+     else if(keys.every(k=>k.includes('series')))label='Choose a series'
+     else if(keys.every(k=>k.includes('wheelbase')))label='Choose wheelbase'
+     else if(keys.every(k=>/^(4x[24]|[A-Z]*WD)$/.test(k)))label='Choose drive'
+     else if(keys.some(k=>/Roof|WB|Box| CA|Cutaway/.test(k)))label='Choose a configuration'
+   }
+   box.querySelector('strong').textContent=q?'Matches':state.all?'All configurations':label
+   count.textContent=items.length?items.length+' configuration'+(items.length===1?'':'s'):'No matches. Try a shorter search.'
+   if(!grouped){list.append(...items.map(x=>x.b));return}
+   for(let [k,group] of groups){
+     if(group.length===1&&!(depth===0&&/Grand Cherokee|Grand Wagoneer|Charger|Wrangler/.test(v.name))){list.append(group[0].b);continue}
+     const b=document.createElement('button');b.className='opt family'
+     const choices=[...new Set(group.map(x=>x.path[depth+1]).filter(Boolean))]
+     const familyLabel=choices.includes(k)&&choices.length>1?k+' family':k;const sub=choices.length>1?choices.slice(0,4).join(' · ')+(choices.length>4?' …':''):group.length+(group.length===1?' configuration':' configurations')
+     b.innerHTML='<div><div class="t">'+esc(familyLabel)+'</div><div class="s">'+esc(sub)+'</div></div><div class="p">From '+money(price(v.trims[group[0].i]))+' ›</div>'
+     b.onclick=()=>{state.path=group[0].path.slice(0,depth+1);draw();window.scrollTo(0,0)}
+     list.append(b)
+   }
+ }
+ filter.oninput=()=>{state.q=filter.value;draw()}
+ draw()
+}
+
+</script><script>
+var BRANDS = {
+  jeep: { label: "Jeep", color: "#1e4544", site: "jeep.com", file: "data-jeep.json", pm: "m", sub: "Compass · Cherokee · Wrangler · Gladiator · Grand Cherokee · Wagoneer", order: ["Compass","Cherokee","Wrangler","Gladiator","Grand Cherokee","Grand Wagoneer","Wagoneer S"], ph: "Find a model or trim: Compass Limited towing, Gladiator Mojave payload", note: " Wagoneer S shows only 2025 because that is all jeep.com lists." },
+  ram: { label: "Ram", color: "#880d00", site: "ramtrucks.com", file: "data-ram.json", pm: "p", sub: "1500 · 2500 · 3500 · Chassis Cab · ProMaster", order: ["Ram 1500","Ram 2500","Ram 3500","Ram 3500 Chassis Cab","Ram 4500 Chassis Cab","Ram 5500 Chassis Cab","Ram ProMaster","Ram ProMaster City","Ram ProMaster EV"], ph: "Find a model or trim: 1500 Laramie towing, ProMaster payload", note: "" },
+  dodge: { label: "Dodge", color: "#d50000", site: "dodge.com", file: "data-dodge.json", pm: "p", sub: "Charger · Durango", order: ["Charger","Durango"], ph: "Find a model or trim: Charger Scat Pack horsepower, Durango towing", note: "" },
+  chrysler: { label: "Chrysler", color: "#063e77", site: "chrysler.com", file: "data-chrysler.json", pm: "p", sub: "Pacifica (Voyager LX is under Pacifica 2026)", order: ["Pacifica"], ph: "Find a model or trim: Pacifica Limited towing, Voyager LX fuel economy", note: " Voyager LX is a 2026 trim listed under Pacifica; the 2027 Pacifica LX replaces it." },
+  fiat: { label: "Fiat", color: "#a6192e", site: "fiatusa.com", file: "data-fiat.json", pm: "p", sub: "500e, Topolino", order: ["500e","Topolino"], ph: "Find a model or trim: 500e Icona range, Topolino safety features", note: "" },
+  alfa: { label: "Alfa Romeo", color: "#ba0816", site: "alfaromeousa.com", file: "data-alfa.json", pm: "p", sub: "Giulia, Stelvio, Tonale", order: ["Giulia","Stelvio","Tonale"], ph: "Find a model or trim: Tonale Veloce horsepower, Giulia AWD warranty", note: "" }
+};
+var BR = null, CACHE = {}, HINTS = { jeep:"jeep compass cherokee wrangler gladiator wagoneer rubicon sahara mojave trailhawk", dodge:"dodge charger durango hellcat scat daytona", chrysler:"chrysler pacifica voyager", alfa:"alfa romeo giulia stelvio tonale veloce sprint intensa tributo italiano eawd", fiat:"fiat 500e topolino abarth icona inspi armani", ram:"ram 1500 2500 3500 4500 5500 promaster tradesman laramie longhorn rebel" };
+var D = null, S = { view: "home", name: "", year: 0, ti: -1, ci: -1, c2: -1, q: "", all: false, from: "", via: false };
+const lineup=["https://www.jeep.com/mediaserver/iris?client=fcaus&market=U&brand=J&vehicle=2026_JL&paint=PAU&fabric=T5&sa=JLJL74,2T4,244&pov=fronthero&width=640&height=360", "https://www.ramtrucks.com/mediaserver/iris?client=fcaus&market=U&brand=R&vehicle=2026_DT&paint=PW7&fabric=X8&sa=DT6L98,2TA,21A&pov=fronthero&width=640&height=360", "https://www.dodge.com/mediaserver/iris?client=fcaus&market=U&brand=D&vehicle=2026_LB&paint=PFP&fabric=X7&sa=LBEP29,2DP,22P&pov=fronthero&width=640&height=360", "https://www.chrysler.com/mediaserver/iris?client=fcaus&market=U&brand=C&vehicle=2026_RU&paint=PXJ&fabric=X3&sa=RUCH53,2DL,27L&pov=fronthero&width=640&height=360", "https://www.fiatusa.com/mediaserver/iris?client=fcaus&market=U&brand=X&vehicle=2026_FG&paint=PM1&fabric=X7&sa=FGEP24,2DQ,21Q&pov=fronthero&width=640&height=360", "https://www.alfaromeousa.com/mediaserver/iris?client=fcaus&market=U&brand=Y&vehicle=2026_GA&paint=PRR&fabric=XH&sa=GAFL41,2DL,22L&pov=fronthero&width=640&height=360"];
+function car(i){
+ const name=['Jeep Wrangler','Ram 1500','Dodge Charger','Chrysler Pacifica','Fiat 500e','Alfa Romeo Giulia'][i];
+ return '<img class="vehicleArt" alt="'+name+'" referrerpolicy="no-referrer" src="'+esc(lineup[i])+'" onerror="this.remove()" onload="if(this.naturalWidth<120)this.remove()">'
+}
+var PERF = [];
+function perfFor(v, t){
+  var k = curKey(), n = t.n.toUpperCase();
+  for (var i = 0; i < PERF.length; i++){
+    var r = PERF[i];
+    if (r.brand === k && r.model === v.name && r.year === v.year && new RegExp(r.match).test(n)) return r;
+  }
+  return null;
+}
+function perfBlock(v, t){
+  var r = perfFor(v, t); if (!r) return "";
+  var F = [["z60","0-60 mph"," sec"],["q","Quarter mile"," sec"],["z100","0-100 mph"," sec"],["top","Top speed"," mph"]];
+  var tiles = F.filter(function(f){ return r[f[0]] !== undefined; }).map(function(f){
+    var isT = (r.tg || []).indexOf(f[0]) > -1;
+    return '<div class="tile"><div class="l">' + f[1] + '</div><div class="v">' + (f[0] === "top" ? r[f[0]] : r[f[0]].toFixed(1)) + f[2] + (isT ? ' <span class="tg">targeted</span>' : "") + "</div></div>";
+  }).join("");
+  var anyT = (r.tg || []).length > 0;
+  return '<div class="perf"><div class="ph">Performance</div><div class="tiles">' + tiles + '</div><div class="pn">Brand-published figures for the ' + esc(r.fig) + ", model year " + r.year + "." +
+    (anyT ? " Targeted means the brand's own target, not a measured result." : "") + (r.note ? " " + esc(r.note) : "") +
+    ' <a href="' + esc(r.src) + '" target="_blank" rel="noopener">See the brand page</a>. Confirm there before quoting.</div></div>';
+}
+function loadPerf(){
+  fetch("data-performance.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if (!d || !d.rules) return;
+    PERF = d.rules;
+    if (!panel && S.view === "sheet" && D && !$("tf")?.value) render();
+  }).catch(function(){});
+}
+var IMG = null;
+function photoUrl(v, t){
+  if (!IMG) return "";
+  var k = curKey(), b = IMG.brands && IMG.brands[k], e = b && b[v.id]; if (!e) return "";
+  var key = t.id.indexOf(v.id) === 0 ? t.id.slice(v.id.length) : t.id, s = e.t[key]; if (!s) return "";
+  var p = s.split("."), cl = key.split("_"), rest = p.slice(2).join(".");
+  return "https://" + IMG.hosts[k] + "/mediaserver/iris?client=" + e.c + "&market=" + e.m + "&brand=" + e.b + "&vehicle=" + e.v +
+    "&paint=" + p[0] + "&fabric=" + p[1] + "&sa=" + cl[0].slice(0, -1) + "," + cl[1] + "," + rest + "&pov=fronthero&width=640&height=360";
+}
+function photoBlock(v, t){
+  var u = photoUrl(v, t); if (!u) return "";
+  return '<figure class="photo"><img src="' + esc(u) + '" alt="' + esc(v.year + " " + title(t.n)) + '" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"><figcaption>Photo from the brand site. Paint and equipment may differ from this trim.</figcaption></figure>';
+}
+function loadImgs(){
+  fetch("data-images.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if (!d || !d.brands) return;
+    IMG = d;
+    if (!panel && S.view === "sheet" && D && !$("tf")?.value) render();
+  }).catch(function(){});
+}
+function price(t){ return BR.pm === "m" ? t.m : t.p; }
+var SECS = [["mechanical","Powertrain and suspension"],["exterior","Exterior"],["interior","Interior and tech"],["safety","Safety and security"],["dimensions","Dimensions and capacities"],["warranty","Limited warranty"]];
+var ALIAS = { coverage:["warranty"], carplay:["carplay","apple"], bluetooth:["bluetooth"], leather:["leather"], mileage:["mpg"], economy:["mpg","economy"], fuel:["fuel","mpg"], engine:["engine","cylinder","valvetrain","compressor","horsepower","torque"], hp:["hp","horsepower"], power:["horsepower","hp","torque"], tow:["tow"], seats:["seat"], seating:["seat"], screen:["touchscreen","screen","display","uconnect"], sunroof:["sunroof","moonroof","skyroof","open air"], wheels:["wheel"], tires:["tire"], size:["length","width","height","wheelbase"], dimensions:["length","width","height","wheelbase","legroom","headroom"], cargo:["cargo"], price:["price"] };
+var UP = { LX:1, SE:1, GT:1, SXT:1, SRT:1, RHO:1, TRX:1, SLT:1, "SLT+":1, WB:1, EXT:1, CA:1, HFE:1, "R/T":1, MOAB:1, SUV:1, LWB:1, EV:1, RWD:1, AWD:1, FWD:1, II:1, III:1, L:1, S:1, X:1 };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+function title(s){
+  s = s.replace(/[®™]/g,"");
+  return s.split(/\s+/).map(function(w){
+    if (/^\d+X\d+$/i.test(w)) return w.toLowerCase();
+    if (/^\d+XE$/i.test(w)) return w.toLowerCase();
+    if (/^\d+TH$/i.test(w)) return w.toLowerCase();
+    if (UP[w.replace(/[®™]/g,"")]) return w;
+    if (/^\d/.test(w) && !/[A-Z]{2,}/.test(w)) return w;
+    return w.charAt(0) + w.slice(1).toLowerCase();
+  }).join(" ");
+}
+function trimName(v, t){ var n = title(t.n); var m = v.name.toLowerCase(); if (n.toLowerCase().indexOf(m) === 0) return n.slice(v.name.length).trim() || n; return n.replace(/^Ram (\d{4} )?/i, ""); }
+function short(v, x){ var n = trimName(v, x.t), l = x.l ? title(x.l) : ""; return l && n.toLowerCase().indexOf(l.toLowerCase()) === 0 ? (n.slice(l.length).trim() || n) : n; }
+function val(r, i){ return Array.isArray(r[3]) ? r[3][i] : r[3]; }
+function models(){ var m = {}; D.vehicles.forEach(function(v){ (m[v.name] = m[v.name] || {})[v.year] = v; }); return m; }
+function vehicle(name, year){ var m = models()[name]; return m && m[year]; }
+function latestYear(name){ var ys = Object.keys(models()[name]).map(Number).sort(); return ys[ys.length-1]; }
+function lvl(t){
+  var dr = /(\d)-DOOR/i.exec(t.n); if (dr) return dr[1] + "-door";
+  var n = t.n.replace(/^RAM /i,"").replace(/[®™]/g,""), m;
+  if (/^PROMASTER EV/i.test(n)) return "";
+  if (/^PROMASTER/i.test(n)){ m = /^PROMASTER (\d{4}) (.+?) (?:CARGO VAN|WINDOW VAN|CUTAWAY|CHASSIS|PASSENGER)/i.exec(n); return m ? m[1] + " " + m[2] : ""; }
+  m = /^\d{4} (.+?)(?: QUAD CAB| CREW CAB| REGULAR CAB| MEGA CAB| CHASSIS| CREW| REGULAR)/i.exec(n);
+  return m ? m[1] : "";
+}
+function sortedTrims(v){
+  var gmin = {};
+  v.trims.forEach(function(t){ var k = lvl(t); gmin[k] = Math.min(gmin[k] === undefined ? 1e9 : gmin[k], price(t)); });
+  return v.trims.map(function(t,i){ return {t:t,i:i,l:lvl(t)}; }).sort(function(a,b){ return gmin[a.l] - gmin[b.l] || a.l.localeCompare(b.l) || price(a.t) - price(b.t) || a.t.n.localeCompare(b.t.n); });
+}
+function rowOf(v, desc){ for (var i=0;i<v.rows.length;i++) if (v.rows[i][2] === desc) return v.rows[i]; return null; }
+function g(v, desc, i){ var r = rowOf(v, desc); var x = r ? val(r, i) : ""; return x === undefined ? "" : x; }
+function engine(v, i){
+  var l = g(v,"Engine liters (L)",i), c = g(v,"Cylinder configuration",i), k = g(v,"Compressor",i);
+  if (!l) return ""; if (/^\d+$/.test(l)) l += ".0";
+  return (l + "L " + c + (k && !/^none$/i.test(k) ? " " + k : "")).trim();
+}
+function mpg(v, i){ var c = g(v,"Fuel economy - city (mpg)",i), h = g(v,"Fuel economy - highway (mpg)",i); return c && h ? c + " / " + h + " mpg" : ""; }
+function num(x){ var n = parseFloat(String(x).replace(/,/g,"")); return isNaN(n) ? x : n.toLocaleString("en-US"); }
+function fmtV(d, x){ if (x === "" || x === undefined) return x; if (/^Engine liters/.test(d) && /^\d+$/.test(x)) return x + ".0"; if (/^\d{4,}$/.test(x)) return Number(x).toLocaleString("en-US"); return x; }
+function std(p){ return p && p.indexOf("*") > -1; }
+function priceOf(p){ var m = /:(\d+)$/.exec(p||""); return m ? +m[1] : 0; }
+function amtOf(p){ var m = /:(-?\d+)$/.exec(p||""); return m ? +m[1] : 0; }
+
+/* ---------- views ---------- */
+function homeControl(){return '<button class="back homebtn" data-go="brands" aria-label="Home: all brands" title="All brands"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg>Home</button>';}
+function crumbs(parts, back){
+  var h = '<div class="crumbs">';
+  if (back) h += '<button class="back" data-go="' + back + '">← Back</button>';
+  if (back) h += homeControl();
+  return h + '<span class="ct">' + parts.map(esc).join(" › ") + "</span></div>";
+}
+function viewHome(){
+  var m = models(), h = crumbs([BR.label], "brands") + '<h2 class="q">Which ' + BR.label + '?</h2><div class="list">';
+  BR.order.forEach(function(n){
+    if (!m[n]) return;
+    var y = latestYear(n), v = m[n][y];
+    var min = Math.min.apply(null, v.trims.map(function(t){ return price(t); }));
+    var yrs = Object.keys(m[n]).sort().join(" · ");
+    h += '<button class="opt" data-model="' + esc(n) + '"><div><div class="t">' + esc(n) + '</div><div class="s">' + v.trims.length + (v.trims.length === 1 ?  " configuration · " : " configurations · ") + yrs + '</div></div><div class="p">' + y + ' from ' + money(min) + "</div></button>";
+  });
+  return h + "</div>";
+}
+function viewModel(){
+  var m = models()[S.name], ys = Object.keys(m).map(Number).sort();
+  if (!m[S.year]) S.year = ys[ys.length-1];
+  var v = m[S.year], h = crumbs([BR.label, S.name], "home") + '<h2 class="q">Which ' + esc(S.name) + "?</h2>";
+  if (ys.length > 1) h += '<div class="pills" role="group" aria-label="Model year">' + ys.map(function(y){ return '<button class="pill" data-year="' + y + '" aria-pressed="' + (y===S.year) + '">' + y + "</button>"; }).join("") + "</div>";
+  else h += '<div class="note">' + BR.site + ' lists only the ' + ys[0] + ' model year for ' + esc(S.name) + ".</div>";
+  if (ys.length > 1) h += '<div class="actions"><button class="btn sec2" data-go="new">What is new in ' + ys[ys.length-1] + " vs " + ys[ys.length-2] + "?</button></div>";
+  if (BR.label === "Chrysler" && S.name === "Pacifica" && S.year === 2026) h += '<div class="note">Voyager LX is the 2026 entry model. For 2027 the Pacifica LX takes its place.</div>';
+  var list = sortedTrims(v), doors = {};
+  list.forEach(function(x){ x.door = x.l ? title(x.l) : ""; doors[x.door] = 1; });
+  var grouped = Object.keys(doors).length > 1;
+  var last = null;
+  h += '<div class="list">';
+  list.forEach(function(x){
+    if (grouped && x.door !== last){ h += '<div class="group">' + esc(x.door || "Other") + "</div>"; last = x.door; }
+    var bits = [engine(v, x.i), mpg(v, x.i)].filter(Boolean).join(" · ");
+    h += '<button class="opt" data-trim="' + x.i + '"><div><div class="t">' + esc(short(v, x)) + '</div><div class="s">' + esc(bits) + '</div></div><div class="p">' + money(price(x.t)) + "</div></button>";
+  });
+  return h + "</div>";
+}
+var FILLER = /^(no|none|n\/a|not available|not applicable|-|\u2014)$/i;
+var ICONS = {
+  mechanical: '<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  exterior: '<path d="M3 15l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 10l2 5v3h-2.5M3 15v3h2.5M3 15h18"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/>',
+  interior: '<path d="M8 4v8a3 3 0 0 0 3 3h7"/><path d="M8 4h2.5a2 2 0 0 1 2 2v3"/><path d="M11 15v5M17 15v5"/>',
+  safety: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>',
+  dimensions: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7.5 12.5L10 15M10.5 9.5L12 11M13.5 6.5L16 9"/>',
+  warranty: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>',
+  standard: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  options: '<path d="M12 5v14M5 12h14"/>'
+};
+function secHead(key, label, n){ return '<summary><span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[key] + '</svg></span><span class="stt">' + label + '</span><span class="n">' + n + "</span></summary>"; }
+function secRows(v, i, sec, f, full){
+  var groups = {}, order = [], hidden = 0;
+  v.rows.forEach(function(r){
+    if (r[0] !== sec) return;
+    var x = val(r, i); if (x === "" || x === undefined) return;
+    if (f && !fmatch(f, r[2] + " " + x + " " + r[1] + " " + secLabel(r[0]))) return;
+    if (!f && !full && FILLER.test(String(x).trim())) { hidden++; return; }
+    if (!groups[r[1]]) { groups[r[1]] = []; order.push(r[1]); }
+    groups[r[1]].push([r[2], x]);
+  });
+  return { groups: groups, order: order, hidden: hidden, count: order.reduce(function(a,k){ return a + groups[k].length; }, 0) };
+}
+function viewSheet(){
+  S.tfOn = false;
+  var v = vehicle(S.name, S.year), i = S.ti, t = v.trims[i];
+  var h = crumbs([BR.label, S.name + " " + S.year, trimName(v, t)], S.from || "model");
+  if (BR.pm === "m"){
+    h += '<div class="hero"><h2>' + esc(S.year + " " + title(t.n)) + '</h2><div class="price">' + money(t.m) + ' <span class="pn">starting MSRP</span></div>';
+    if (t.m !== t.p) h += '<div class="pn">Base price ' + money(t.p) + "; the starting price includes " + money(t.m - t.p) + " of default-selected options.</div>";
+  } else {
+    h += '<div class="hero"><h2>' + esc(S.year + " " + title(t.n)) + '</h2><div class="price">' + money(t.p) + ' <span class="pn">base MSRP</span></div>';
+    if (t.m !== t.p) h += '<div class="pn">With default-selected options the starting price is ' + money(t.m) + " (+" + money(t.m - t.p) + ").</div>";
+  }
+  h += '<div class="pn">Excludes destination, taxes and fees.</div>';
+  h += '<input class="filter" id="tf" type="search" placeholder="Search this trim" aria-label="Search this trim"></div>';
+  h += photoBlock(v, t);
+  var tiles = [["Engine", engine(v,i)], ["Horsepower", g(v,"Horsepower (hp)",i)], ["Torque", g(v,"Torque (lb.-ft.)",i)], ["Fuel economy", mpg(v,i) + (g(v,"Fuel economy - combined (mpg)",i) ? " (" + g(v,"Fuel economy - combined (mpg)",i) + " comb.)" : "")], ["Drive", g(v,"Drive type",i)], ["Towing", g(v,"Towing capacity (lbs.)",i) ? num(g(v,"Towing capacity (lbs.)",i)) + " lb" : ""], ["Payload", g(v,"Payload (lbs.)",i) ? num(g(v,"Payload (lbs.)",i)) + " lb" : ""], ["GVWR", g(v,"Gross vehicle weight rating (GVWR) (lbs.)",i) ? num(g(v,"Gross vehicle weight rating (GVWR) (lbs.)",i)) + " lb" : ""], ["Pickup box", g(v,"Pickup box cargo volume (cu.ft.)",i) ? g(v,"Pickup box cargo volume (cu.ft.)",i) + " cu ft" : ""], ["Cargo", g(v,"Interior cargo volume (cu.ft.)",i) ? g(v,"Interior cargo volume (cu.ft.)",i) + " cu ft" : ""], ["Seats", g(v,"Seating capacity",i)]];
+  h += '<div class="tiles">' + tiles.filter(function(x){ return x[1]; }).map(function(x){ return '<div class="tile"><div class="l">' + x[0] + '</div><div class="v">' + esc(x[1]) + "</div></div>"; }).join("") + "</div>";
+  h += perfBlock(v, t);
+  var nu = nextUp(v, i);
+  h += '<div class="actions">' + (nu > -1 ? '<button class="btn" data-step="' + nu + '">What is the step up? <span class="pn">+' + money(price(v.trims[nu]) - price(t)) + ' to ' + esc(trimName(v, v.trims[nu])) + '</span></button>' : "") + '<button class="btn sec2" data-go="pickcmp">Compare with another trim</button></div>';
+  var hid = 0; SECS.forEach(function(sc){ hid += secRows(v, i, sc[0], "", false).hidden; });
+  if (hid) h += '<div class="pills sm"><button class="pill" id="fullbtn" data-full="1" aria-pressed="' + S.full + '" data-lbl="Show ' + hid + ' empty rows (No / None)">' + (S.full ? "Hide empty rows" : "Show " + hid + " empty rows (No / None)") + "</button></div>";
+  h += '<div id="sheetbody">' + sheetBody(v, i, "") + "</div>";
+  return h;
+}
+function sheetBody(v, i, f){
+  var h = "";
+  SECS.forEach(function(s){
+    var r = secRows(v, i, s[0], f, S.full); if (!r.count) return;
+    h += '<details class="sec s-' + s[0] + '"' + (f ? " open" : "") + ">" + secHead(s[0], s[1], r.count) + "<div class=\"in\">";
+    r.order.forEach(function(k){
+      var rowsH = r.groups[k].map(function(x){ return '<div class="row"><div class="k">' + esc(x[0]) + '</div><div class="vv">' + esc(fmtV(x[0], x[1])) + "</div></div>"; }).join("");
+      h += '<details class="grp"' + (f || r.order.length === 1 ? " open" : "") + "><summary>" + esc(k) + ' <span class="n">' + r.groups[k].length + "</span></summary>" + rowsH + "</details>";
+    });
+    h += "</div></details>";
+  });
+  var st = [], op = [];
+  v.pk.forEach(function(p){
+    var x = p[1][i]; if (!x) return;
+    if (f && !fmatch(f, p[0] + " " + (std(x) || x.charAt(0) === "S" ? "standard included equipment" : "optional available package"))) return;
+    if (std(x) || x.charAt(0) === "S") st.push(p[0]); else op.push([p[0], x]);
+  });
+  if (st.length) h += '<details class="sec s-standard"' + (f ? " open" : "") + ">" + secHead("standard", "Standard and included equipment", st.length) + '<div class="in"><div class="chips mini">' + st.map(function(n){ return '<span class="chip">' + esc(n) + "</span>"; }).join("") + "</div></div></details>";
+  if (op.length){
+    var ex = [], nc = [], cr = [];
+    op.forEach(function(x){ var a = amtOf(x[1]); if (a < 0) cr.push([x[0], a]); else if (a > 0) ex.push([x[0], a]); else nc.push([x[0], 0]); });
+    var oh = '<p class="muted pknote">This shows what can be ordered on this trim. It cannot tell what is on one specific vehicle, so check the window sticker or the VIN for that.</p>';
+    var PCM = {}; if (v.pc) v.pc.p.forEach(function(p){ var li = p[1][i]; if (li >= 0) PCM[p[0]] = v.pc.l[li].map(function(k){ return v.pc.n[k]; }); });
+         var inside = function(n){ var l = PCM[n]; return l ? '<details class="pcin"><summary>What\u2019s inside (' + l.length + ')</summary><ul>' + l.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></details>' : ''; };
+         var isPkg = function(n){ return !!PCM[n] || /package|group|equipment/i.test(n); };
+         var blk = function(title, list, fmt, open){ return list.length ? '<details class="grp"' + (open || f ? " open" : "") + "><summary>" + title + ' <span class="n">' + list.length + "</span></summary>" + list.map(function(x){ return '<div class="row"><div class="k">' + esc(x[0]) + inside(x[0]) + '</div><div class="vv">' + fmt(x[1]) + "</div></div>"; }).join("") + "</details>" : ""; };
+    var exP = ex.filter(function(x){ return isPkg(x[0]); }), exO = ex.filter(function(x){ return !isPkg(x[0]); });
+    var plus = function(a){ return "+" + money(a); };
+    oh += blk("Packages and groups, extra cost", exP, plus, true);
+    oh += blk("Single options, extra cost", exO, plus, true);
+    oh += blk("Included or no extra charge", nc, function(){ return "No extra charge"; }, false);
+    oh += blk("Credits and discounts", cr, function(a){ return "\u2212" + money(-a) + " credit"; }, false);
+    h += '<details class="sec s-options"' + (f ? " open" : "") + ">" + secHead("options", "Available options and packages", op.length) + '<div class="in">' + oh + "</div></details>";
+  }
+  if (!h) h = '<div class="empty">Nothing on this trim matches that. Try one word, like "warranty", "heated" or "wheels".</div>';
+  return h;
+}
+function viewPickCmp(){
+  var v = vehicle(S.name, S.year), t = v.trims[S.ti];
+  var h = crumbs([BR.label, S.name + " " + S.year, "Compare"], "sheet") + '<h2 class="q">Compare ' + esc(trimName(v, t)) + " with…</h2><div class=\"list\">";
+  sortedTrims(v).forEach(function(x){
+    if (x.i === S.ti) return;
+    var dl = price(x.t) - price(t);
+    h += '<button class="opt" data-cmp="' + x.i + '"><div><div class="t">' + esc(trimName(v, x.t)) + '</div><div class="s">' + (dl === 0 ? "Same price" : (dl > 0 ? "+" : "−") + money(Math.abs(dl)) + " vs " + esc(trimName(v, t))) + '</div></div><div class="p">' + money(price(x.t)) + "</div></button>";
+  });
+  return h + "</div>";
+}
+function viewPickCmp3(){
+  var v = vehicle(S.name, S.year), a = S.ti, b = S.ci;
+  var h = crumbs([BR.label, S.name + " " + S.year, "Compare"], "compare") + '<h2 class="q">Add a third trim to compare</h2><div class="list">';
+  sortedTrims(v).forEach(function(x){
+    if (x.i === a || x.i === b) return;
+    var dl = price(x.t) - price(v.trims[a]);
+    h += '<button class="opt" data-c2="' + x.i + '"><div><div class="t">' + esc(trimName(v, x.t)) + '</div><div class="s">' + (dl === 0 ? "Same price" : (dl > 0 ? "+" : "\u2212") + money(Math.abs(dl)) + " vs " + esc(trimName(v, v.trims[a]))) + '</div></div><div class="p">' + money(price(x.t)) + "</div></button>";
+  });
+  return h + "</div>";
+}
+function viewCompare(){
+  var v = vehicle(S.name, S.year), cols = [S.ti, S.ci], three = S.c2 > -1;
+  if (three) cols.push(S.c2);
+  var cc = three ? "c4" : "c3";
+  var h = crumbs([BR.label, S.name + " " + S.year, "Compare"], S.via ? "sheet" : "pickcmp");
+  if (!three) h += stepUpCard(v, cols[0], cols[1]);
+  h += '<div class="cmphead ' + cc + '"><div></div>' + cols.map(function(i){ return "<div>" + esc(trimName(v, v.trims[i])) + "</div>"; }).join("") + "</div>";
+  h += '<div class="row ' + cc + '"><div class="k">' + (BR.pm === "m" ? "Starting MSRP" : "Base MSRP") + "</div>" + cols.map(function(i){ return '<div class="vv">' + money(price(v.trims[i])) + "</div>"; }).join("") + "</div>";
+  h += '<div class="actions" style="margin-top:12px">' + (three ? '<button class="btn sec2" data-rm3="1">Remove third trim</button>' : (v.trims.length > 2 ? '<button class="btn sec2" data-add3="1">Add a third trim</button>' : "")) + "</div>";
+  h += '<div class="pills" style="margin-top:12px"><button class="pill" data-diff="0" aria-pressed="' + (!S.all) + '">Differences only</button><button class="pill" data-diff="1" aria-pressed="' + S.all + '">All rows</button></div>';
+  var any = false;
+  SECS.forEach(function(s){
+    var rows = v.rows.filter(function(r){
+      if (r[0] !== s[0]) return false;
+      var vals = cols.map(function(i){ return val(r, i); });
+      if (S.all) return vals.some(function(x){ return x; });
+      return vals.some(function(x){ return x !== vals[0]; });
+    });
+    if (!rows.length) return; any = true;
+    h += '<details class="sec" open><summary>' + s[1] + ' <span class="n">' + rows.length + '</span></summary><div class="in">' + rows.map(function(r){
+      var fx = cols.map(function(i){ return fmtV(r[2], val(r, i)); });
+      var diff = fx.some(function(x){ return x !== fx[0]; });
+      return '<div class="row ' + cc + (diff ? " diff" : "") + '"><div class="k">' + esc(r[2]) + "</div>" + fx.map(function(x){ return '<div class="vv">' + esc(x || "\u2014") + "</div>"; }).join("") + "</div>";
+    }).join("") + "</div></details>";
+  });
+  var only = cols.map(function(){ return []; }), total = 0;
+  v.pk.forEach(function(p){
+    var st = cols.map(function(i){ return std(p[1][i]); });
+    st.forEach(function(x, k){ if (x && st.every(function(y, m){ return m === k || !y; })){ only[k].push(p[0]); total++; } });
+  });
+  if (total){
+    h += '<details class="sec"><summary>Standard equipment on only one trim <span class="n">' + total + '</span></summary><div class="in">';
+    cols.forEach(function(i, k){
+      h += "<h4>Only on " + esc(trimName(v, v.trims[i])) + '</h4><div class="chips mini">' + (only[k].map(function(n){ return '<span class="chip">' + esc(n) + "</span>"; }).join("") || '<span class="muted">Nothing</span>') + "</div>";
+    });
+    h += "</div></details>";
+  }
+  if (!any) h += '<div class="empty">No spec differences found between these trims.</div>';
+  return h;
+}
+
+/* ---------- step-up ---------- */
+var KEYSP = [["Horsepower","Horsepower (hp)"],["Torque","Torque (lb.-ft.)"],["Towing","Towing capacity (lbs.)"],["Payload","Payload (lbs.)"],["Drive","Drive type"],["Seats","Seating capacity"],["Combined mpg","Fuel economy - combined (mpg)"]];
+function incl(p){ return !!p && (p.indexOf("*") > -1 || p.charAt(0) === "S"); }
+function chips(a, cls, max){ var h = '<div class="chips mini">' + a.slice(0, max).map(function(n){ return '<span class="chip ' + cls + '">' + esc(n) + "</span>"; }).join(""); if (a.length > max) h += '<span class="chip o">+' + (a.length - max) + " more</span>"; return h + "</div>"; }
+function nextUp(v, i){
+  var list = sortedTrims(v), at = -1, k;
+  for (k = 0; k < list.length; k++) if (list[k].i === i) at = k;
+  for (k = at + 1; k < list.length; k++) if (list[k].l === list[at].l && price(list[k].t) > price(v.trims[i])) return list[k].i;
+  return -1;
+}
+var NOISE = /customer preferred package|\bpaint\b|badg|gvw|rating|ratio|axle|calibration|decal/i;
+var VALUE = /leather|\bled\b|heated|ventilated|navigation|touch ?screen|inch|wheel|hard top|soft top|sunroof|camera|adaptive|cruise|tow|alpine|mcintosh|premium|remote start|wireless|keyless|passive entry|blind|collision|lock|winch|skid/i;
+var CATS = [
+  ["Interior", /leather|wrapped|knob|handle/i],
+  ["Safety", /brake|airbag|collision|assist|camera|park|alert|blind|cruise|lane|monitor|stability|traction|anti-lock|belt|pressure|rollover|detection/i],
+  ["Tech", /screen|display|uconnect|radio|audio|speaker|navigation|bluetooth|usb|carplay|android|wireless|wi-?fi|sirius|alpine|mcintosh|charging|cluster|digital|\bapp\b/i],
+  ["Capability", /tow|hitch|trailer|skid|locker|differential|transfer|suspension|shock|winch|rock|bilstein|dana|engine|turbo|hemi|v8|transmission|cooler|payload|off-road/i],
+  ["Interior", /seat|armrest|console|steering|floor|carpet|shift|visor|vanity|storage|cupholder|climate|air conditioning|headliner|cargo|interior|door trim|sunscreen/i],
+  ["Exterior", /wheel|tire|\btop\b|roof|glass|window|mirror|light|headlamp|lamp|\bled\b|fog|bumper|hood|grille|step|rail|tailgate|door|armor|spoiler|stripe|windshield|defroster|wiper|exterior|body-color/i]
+];
+function catOf(n){ for (var i = 0; i < CATS.length; i++) if (CATS[i][1].test(n)) return CATS[i][0]; return "Other"; }
+function nrm(n){ return n.toLowerCase().replace(/[®™]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+function pkMap(v, i){
+  var m = {};
+  v.pk.forEach(function(p){ var x = p[1][i]; if (!x) return; var k = nrm(p[0]); if (!m[k] || (incl(x) && !incl(m[k].x))) m[k] = { n: p[0], x: x }; });
+  return m;
+}
+function fnum(x){ var n = parseFloat(String(x).replace(/,/g, "")); return isNaN(n) ? 0 : n; }
+function stepUpCard(v, a, b){
+  if (price(v.trims[a]) > price(v.trims[b])){ var sw = a; a = b; b = sw; }
+  var A = v.trims[a], B = v.trims[b], d = price(B) - price(A), nA = trimName(v, A), nB = trimName(v, B), nBk = nrm(nB);
+  var mA = pkMap(v, a), mB = pkMap(v, b), gain = [], other = [];
+  Object.keys(mB).forEach(function(k){
+    if (!incl(mB[k].x) || (mA[k] && incl(mA[k].x))) return;
+    var cost = mA[k] && !incl(mA[k].x) ? priceOf(mA[k].x) : 0, it = { n: mB[k].n, cost: cost, cat: catOf(mB[k].n) };
+    if (NOISE.test(it.n) || (nBk.indexOf(nrm(it.n)) > -1)) other.push(it); else gain.push(it);
+  });
+  gain.forEach(function(it){ it.score = (it.cost ? 1000 + it.cost : 0) + (VALUE.test(it.n) ? 500 : 0) + (it.cat === "Other" ? 0 : 100); });
+  gain.sort(function(p, q){ return q.score - p.score || p.n.localeCompare(q.n); });
+  var top = gain.slice(0, 8), rest = gain.slice(8), sum = 0, paid = 0;
+  gain.forEach(function(it){ if (it.cost){ sum += it.cost; paid++; } });
+  var h = '<div class="step"><div class="sh">Step up: ' + esc(nA) + " → " + esc(nB) + '</div>';
+  h += '<div class="sd">' + (d === 0 ? "Same price" : (d > 0 ? "+" : "−") + money(Math.abs(d))) + '</div><div class="pn muted">MSRP difference, before destination, taxes and fees.</div>';
+  if (top.length) {
+    h += "<p>" + (d > 0 ? "For " + money(d) + " more, " : "") + esc(nB) + " adds " + (gain.length + other.length) + " standard or included items. The ones worth saying out loud: " + esc(top.slice(0, 3).map(function(x){ return x.n; }).join(", ")) + ".</p>";
+    h += "<h4>Top upgrades</h4>" + top.map(function(it){ return '<div class="up"><span class="tag">' + it.cat + '</span><div><div class="un">' + esc(it.n) + "</div>" + (it.cost ? '<div class="uc">Costs +' + money(it.cost) + " on " + esc(nA) + "</div>" : "") + "</div></div>"; }).join("");
+    if (paid) h += '<p class="muted">' + paid + " of the upgrades are extra-cost on " + esc(nA) + ": about " + money(sum) + " at list price if added one by one. Packages can overlap, so treat it as a ceiling.</p>";
+  } else h += "<p>No clear feature upgrades. The difference is mostly body style, packages or part numbers. The full comparison is below.</p>";
+  var specs = [], eA = engine(v, a), eB = engine(v, b);
+  if (eA !== eB && (eA || eB)) specs.push(["Engine", eA || "Not listed", eB || "Not listed", 0]);
+  KEYSP.forEach(function(k){ var x = g(v, k[1], a), y = g(v, k[1], b); if (x !== y && (x || y)) specs.push([k[0], fmtV(k[1], x) || "Not listed", fmtV(k[1], y) || "Not listed", /Horsepower|Torque|Towing|Payload|Combined/.test(k[0])]); });
+  if (specs.length) h += "<h4>Key specs</h4>" + '<div class="row c3"><div></div><div class="k">' + esc(nA) + '</div><div class="k">' + esc(nB) + "</div></div>" + specs.map(function(x){
+    var fa = fnum(x[1]), fb = fnum(x[2]), ca = "", cb = "";
+    if (x[3] && fa && fb && fa !== fb){ if (fa > fb) ca = " best"; else cb = " best"; }
+    return '<div class="row c3"><div class="k">' + x[0] + '</div><div class="vv' + ca + '">' + esc(x[1]) + '</div><div class="vv' + cb + '">' + esc(x[2]) + "</div></div>";
+  }).join("");
+  if (rest.length || other.length){
+    var by = {}; rest.forEach(function(it){ (by[it.cat] = by[it.cat] || []).push(it.n); });
+    if (other.length) by["Packages and codes"] = other.map(function(it){ return it.n; });
+    h += '<details class="more"><summary>See everything else <span class="n">' + (rest.length + other.length) + "</span></summary>";
+    Object.keys(by).forEach(function(c){ h += "<h4>" + c + "</h4>" + chips(by[c], "g", 40); });
+    h += "</details>";
+  }
+  return h + "</div>";
+}
+
+/* ---------- what is new ---------- */
+function nkey(v, t){
+  var n = t.n.replace(/[®™]/g, "").replace(/\b20\d\d\b/g, "").toUpperCase();
+  if (v.name === "Grand Wagoneer") n = n.replace(/\bL\b/, "LONG WHEELBASE");
+  return n.split(/\s+/).filter(Boolean).sort().join(" ");
+}
+function rmap(v){ var o = {}; v.rows.forEach(function(r){ o[r[2]] = r; }); return o; }
+function viewNew(){
+  var m = models()[S.name], ys = Object.keys(m).map(Number).sort(), y1 = ys[ys.length-1], y0 = ys[ys.length-2], a = m[y0], b = m[y1];
+  var ia = {}, ib = {}, pairs = [], added = [], dropped = [];
+  a.trims.forEach(function(t, i){ ia[nkey(a, t)] = i; });
+  b.trims.forEach(function(t, i){ var k = nkey(b, t); if (ia[k] === undefined) added.push(i); else pairs.push([ia[k], i]); });
+  var seen = {}; pairs.forEach(function(p){ seen[p[0]] = 1; });
+  a.trims.forEach(function(t, i){ if (!seen[i]) dropped.push(i); });
+  var h = crumbs([BR.label, S.name, "What is new"], "model") + '<h2 class="q">What is new: ' + y1 + " vs " + y0 + "</h2>";
+  h += '<p class="muted">' + esc(S.name) + " " + y1 + " has " + b.trims.length + " trims. " + pairs.length + " carry over from " + y0 + ", " + added.length + (added.length === 1 ? " is" : " are") + " new, " + dropped.length + (dropped.length === 1 ? " is" : " are") + " gone. Trims are matched by name, so a renamed trim shows as one gone and one new.</p>";
+  function plist(v, idx, label){
+    if (!idx.length) return "";
+    var s = '<details class="sec"><summary>' + label + ' <span class="n">' + idx.length + '</span></summary><div class="in">';
+    idx.slice().sort(function(p, q){ return price(v.trims[p]) - price(v.trims[q]); }).forEach(function(i){ s += '<div class="row"><div class="k">' + esc(trimName(v, v.trims[i])) + '</div><div class="vv">' + money(price(v.trims[i])) + "</div></div>"; });
+    return s + "</div></details>";
+  }
+  h += plist(b, added, "New for " + y1) + plist(a, dropped, "Not offered in " + y1);
+  var pc = pairs.filter(function(p){ return price(a.trims[p[0]]) !== price(b.trims[p[1]]); });
+  if (pairs.length){
+    var ds = pc.map(function(p){ return price(b.trims[p[1]]) - price(a.trims[p[0]]); });
+    var avg = ds.length ? ds.reduce(function(x, y){ return x + y; }, 0) / ds.length : 0;
+    h += '<details class="sec" open><summary>Price changes <span class="n">' + pc.length + '</span></summary><div class="in">';
+    if (!pc.length) h += '<div class="muted">No price changes on the ' + pairs.length + " carry-over trims.</div>";
+    else {
+      h += '<div class="muted">' + pc.length + " of " + pairs.length + " carry-over trims changed price; average " + (avg >= 0 ? "+" : "−") + money(Math.abs(avg)) + ".</div>";
+      pc.sort(function(p, q){ return Math.abs(price(b.trims[q[1]]) - price(a.trims[q[0]])) - Math.abs(price(b.trims[p[1]]) - price(a.trims[p[0]])); }).forEach(function(p){
+        var o = price(a.trims[p[0]]), n = price(b.trims[p[1]]), dd = n - o;
+        h += '<div class="row"><div class="k">' + esc(trimName(b, b.trims[p[1]])) + '</div><div class="vv">' + money(o) + " → " + money(n) + " (" + (dd > 0 ? "+" : "−") + money(Math.abs(dd)) + ")</div></div>";
+      });
+    }
+    h += "</div></details>";
+  }
+  var ra = rmap(a), rb = rmap(b), ch = {};
+  Object.keys(ra).concat(Object.keys(rb)).forEach(function(d){
+    if (ch[d]) return;
+    var sec = (rb[d] || ra[d])[0], any = [];
+    pairs.forEach(function(p){
+      var x = ra[d] ? val(ra[d], p[0]) : "", y = rb[d] ? val(rb[d], p[1]) : "";
+      if ((x || "") !== (y || "")) any.push([x || "", y || ""]);
+    });
+    if (any.length) ch[d] = { sec: sec, grp: (rb[d] || ra[d])[1], list: any };
+  });
+  var bySec = {};
+  Object.keys(ch).forEach(function(d){ (bySec[ch[d].sec] = bySec[ch[d].sec] || []).push(d); });
+  var any2 = false;
+  SECS.forEach(function(sc){
+    var ds = bySec[sc[0]]; if (!ds) return; any2 = true;
+    ds.sort(function(p, q){ return ch[q].list.length - ch[p].list.length; });
+    h += '<details class="sec"><summary>' + sc[1] + ' changes <span class="n">' + ds.length + '</span></summary><div class="in">';
+    ds.forEach(function(d){
+      var tr = {}, ord = [];
+      ch[d].list.forEach(function(c){ var k = c[0] + "\u0001" + c[1]; if (!tr[k]){ tr[k] = { c: c, n: 0 }; ord.push(k); } tr[k].n++; });
+      ord.sort(function(p, q){ return tr[q].n - tr[p].n; });
+      h += '<div class="ans"><div class="a">' + esc(d) + '</div><div class="vals">' + ord.slice(0, 3).map(function(k){ var c = tr[k].c; return "<div>" + esc(fmtV(d, c[0]) || "—") + " → <b>" + esc(fmtV(d, c[1]) || "—") + "</b> <span class=\"muted\">on " + tr[k].n + (tr[k].n === 1 ? " trim" : " trims") + "</span></div>"; }).join("") + (ord.length > 3 ? '<div class="muted">+' + (ord.length - 3) + " other changes</div>" : "") + "</div></div>";
+    });
+    h += "</div></details>";
+  });
+  var pa = {}, pb = {}, ng = [], dg = [];
+  a.pk.forEach(function(p){ pa[p[0]] = p[1]; }); b.pk.forEach(function(p){ pb[p[0]] = p[1]; });
+  Object.keys(pa).concat(Object.keys(pb)).filter(function(d, i, arr){ return arr.indexOf(d) === i; }).forEach(function(d){
+    var up = 0, down = 0;
+    pairs.forEach(function(p){ var x = pa[d] ? incl(pa[d][p[0]]) : false, y = pb[d] ? incl(pb[d][p[1]]) : false; if (!x && y) up++; if (x && !y) down++; });
+    if (up) ng.push([d, up]); if (down) dg.push([d, down]);
+  });
+  if (ng.length || dg.length){
+    any2 = true;
+    h += '<details class="sec"><summary>Standard equipment changes <span class="n">' + (ng.length + dg.length) + '</span></summary><div class="in">';
+    if (ng.length) h += "<h4>Newly standard or included</h4>" + ng.sort(function(p, q){ return q[1] - p[1]; }).map(function(x){ return '<div class="row"><div class="k">' + esc(x[0]) + '</div><div class="vv">' + x[1] + (x[1] === 1 ? " trim" : " trims") + "</div></div>"; }).join("");
+    if (dg.length) h += "<h4>No longer standard</h4>" + dg.sort(function(p, q){ return q[1] - p[1]; }).map(function(x){ return '<div class="row"><div class="k">' + esc(x[0]) + '</div><div class="vv">' + x[1] + (x[1] === 1 ? " trim" : " trims") + "</div></div>"; }).join("");
+    h += "</div></details>";
+  }
+  if (!any2 && !added.length && !dropped.length && !pc.length) h += '<div class="empty">No differences found between the two years.</div>';
+  return h;
+}
+
+/* ---------- ask bar ---------- */
+function tokens(q){ return q.toLowerCase().replace(/[\u2013\u2014]/g,"-").replace(/\b0\s*to\s*60\b/g,"0-60").replace(/[^a-z0-9.\- ]/g," ").split(/\s+/).filter(Boolean); }
+function hit(hay, tok){
+  var alts = (ALIAS[tok] || []).concat([tok]);
+  if (tok.length > 3 && /s$/.test(tok)) alts.push(tok.slice(0, -1));
+  if (tok.length > 4 && /ies$/.test(tok)) alts.push(tok.slice(0, -3) + "y");
+  return alts.some(function(a){ return hay.indexOf(a) > -1; });
+}
+function fmatch(f, hay){ if (!f) return true; hay = hay.toLowerCase(); return f.split(/\s+/).filter(Boolean).every(function(t){ return hit(hay, t); }); }
+function secLabel(k){ for (var j = 0; j < SECS.length; j++) if (SECS[j][0] === k) return SECS[j][1]; return k; }
+var PERF_TOK = /^(0-60|0to60|060|0-100|acceleration|accelerate|quarter|quarter-mile|fastest|quickest|performance)$/;
+function perfList(best, years){
+  var rows = [];
+  D.vehicles.forEach(function(v){
+    if (best && v.name !== best) return;
+    if (years.length && years.indexOf(v.year) < 0) return;
+    v.trims.forEach(function(t, i){ var r = perfFor(v, t); if (r && r.z60 !== undefined) rows.push({ v: v, i: i, r: r, t: t }); });
+  });
+  rows.sort(function(a, b){ return a.r.z60 - b.r.z60 || b.v.year - a.v.year; });
+  var h = '<h2 class="q">' + (best ? esc(best) + " " : "") + '0-60 times</h2><p class="muted">Fastest first. Only trims where the brand publishes a figure are listed; "targeted" is the brand\'s own target, not a measured result. Tap a trim for the full numbers and the brand link.</p>';
+  if (!rows.length){
+    return h + '<div class="empty">' + (PERF.length ? "No brand-published 0-60 is in the app for " + (best ? "this model" : "these trims") + ". The app only lists figures the brand shows on its own performance pages." : "Performance figures are still loading. Try again in a moment.") + "</div>";
+  }
+  h += '<div class="list">';
+  rows.forEach(function(x){
+    var tg = (x.r.tg || []).indexOf("z60") > -1;
+    var sub = [x.v.year + " " + x.v.name, x.r.q !== undefined ? "1/4 mile " + x.r.q.toFixed(1) + " sec" : ""].filter(Boolean).join(" · ");
+    h += '<button class="opt" data-perf="' + esc(x.v.name) + "|" + x.v.year + "|" + x.i + '"><div><div class="t">' + esc(trimName(x.v, x.t)) + '</div><div class="s">' + esc(sub) + '</div></div><div class="p">' + x.r.z60.toFixed(1) + " sec" + (tg ? " (targeted)" : "") + "</div></button>";
+  });
+  return h + "</div>";
+}
+function viewAsk(q){ q=q.replace(/pro\s+master/ig,"promaster");
+  var tk = tokens(q).filter(w=>!["jeep","dodge","chrysler","fiat","alfa","romeo"].includes(w)), m = models(), years = [];
+  if (BR.label === "Chrysler" && tk.indexOf("voyager") > -1 && tk.indexOf("pacifica") < 0){ tk.push("pacifica"); if (!/20(25|26|27)/.test(q)) tk.push("2026"); }
+  tk = tk.filter(function(t){ if (/^20(25|26|27)$/.test(t)){ years.push(+t); return false; } return true; });
+  var pi = tk.some(function(t){ return PERF_TOK.test(t); });
+  if (pi) tk = tk.filter(function(t){ return !PERF_TOK.test(t); });
+  var best = null;
+  Object.keys(m).forEach(function(n){
+    var nt = n.toLowerCase().split(" ").filter(function(t){ return t !== "ram"; });
+    if (nt.every(function(t){ return tk.indexOf(t) > -1; }) && (!best || nt.length > best.toLowerCase().split(" ").filter(function(t){ return t !== "ram"; }).length)) best = n;
+  });
+  if (pi) return perfList(best, years);
+  if (!best){
+    var near = Object.keys(m).filter(function(n){ return tk.some(function(t){ return n.toLowerCase().indexOf(t) > -1; }); });
+    var h = '<h2 class="q">Which model?</h2><p class="muted">Start with a model name, then add a trim or a topic. Example: "Compass Limited towing".</p><div class="list">';
+    (near.length ? near : BR.order).forEach(function(n){ h += '<button class="opt" data-model="' + esc(n) + '"><div class="t">' + esc(n) + "</div></button>"; });
+    return h + "</div>";
+  }
+  var rest = best.toLowerCase().split(" ");
+  var tt = tk.slice(); rest.forEach(function(w){ var k = tt.indexOf(w); if (k > -1) tt.splice(k,1); });
+  var wantPrice = tt.some(function(w){ return /^(price|prices|pricing|msrp|cost|costs)$/.test(w); });
+  tt = tt.filter(function(w){ return !/^(price|prices|pricing|msrp|cost|costs)$/.test(w); });
+  var ys = Object.keys(m[best]).map(Number).sort();
+  if(years.length&&!m[best][years[0]])return '<p class="note">'+esc(best)+' is listed for '+ys.join(" and ")+'. Choose a listed year.</p>'+ys.map(y=>'<button class="pill" data-askyear="'+y+'">'+y+'</button>').join(" ");
+  var y = years.length && m[best][years[0]] ? years[0] : ys[ys.length-1];
+  var v = m[best][y];
+  var trimWords = {}; v.trims.forEach(function(t){ t.n.toLowerCase().split(/\s+/).forEach(function(w){ trimWords[w] = 1; }); });
+  var trimTok = tt.filter(function(w){ return trimWords[w]; }), specTok = tt.filter(function(w){ return !trimWords[w]; });
+  var idx = v.trims.map(function(t,i){ return i; }).filter(function(i){ var n = v.trims[i].n.toLowerCase(); return trimTok.every(function(w){ return n.indexOf(w) > -1; }); });
+  if (!idx.length){ idx = v.trims.map(function(t,i){ return i; }); trimTok = []; }
+  S.name = best; S.year = y;
+  if (!specTok.length){
+    if (idx.length === 1 && trimTok.length && !comparing){ S.ti = idx[0]; return viewSheet(); }
+    var h2 = '<h2 class="q">Which ' + esc(best) + "?</h2>";
+    if (ys.length > 1) h2 += '<div class="pills">' + ys.map(function(yy){ return '<button class="pill" data-year="' + yy + '" aria-pressed="' + (yy===y) + '">' + yy + "</button>"; }).join("") + "</div>";
+    if (wantPrice) h2 += '<p class="muted">' + (BR.pm === "m" ? "Starting" : "Base") + ' MSRP for each trim, before destination, taxes and fees.</p>';
+    h2 += '<div class="list">';
+    sortedTrims(v).filter(function(x){ return idx.indexOf(x.i) > -1; }).forEach(function(x){
+      h2 += '<button class="opt" data-trim="' + x.i + '"><div><div class="t">' + esc(trimName(v, x.t)) + '</div><div class="s">' + esc([engine(v,x.i), mpg(v,x.i)].filter(Boolean).join(" · ")) + '</div></div><div class="p">' + money(price(x.t)) + "</div></button>";
+    });
+    return h2 + "</div>";
+  }
+  /* specs: answer for the matched trims */
+  var label = idx.length === v.trims.length ? (v.trims.length === 1 ? "this trim" : "all " + v.trims.length + " trims") : idx.map(function(i){ return trimName(v, v.trims[i]); }).join(", ");
+  var h3 = '<h2 class="q">' + esc(y + " " + best) + '</h2><p class="muted">Showing ' + esc(specTok.join(" ")) + " for " + esc(label) + ".</p>";
+  if (ys.length > 1) h3 += '<div class="pills">' + ys.map(function(yy){ return '<button class="pill" data-askyear="' + yy + '" aria-pressed="' + (yy===y) + '">' + yy + "</button>"; }).join("") + "</div>";
+  var n = 0, shown = 0;
+  v.rows.forEach(function(r){
+    var hay = (r[2] + " " + r[1] + " " + r[0]).toLowerCase();
+    var vals = idx.map(function(i){ return val(r,i); });
+    var hay2 = hay + " " + vals.join(" ").toLowerCase();
+    if (!specTok.every(function(w){ return hit(hay2, w); })) return;
+    if (vals.every(function(x){ return !x; })) return;
+    n++; if (shown >= 40) return; shown++;
+    var allSame = vals.every(function(x){ return x === vals[0]; });
+    var body;
+    if (allSame) body = esc(fmtV(r[2], vals[0])) + (idx.length > 1 ? ' <span class="muted">(same on every trim shown)</span>' : "");
+    else {
+      var byVal = {}, ord = [];
+      idx.forEach(function(i,k){ var key = vals[k] || "—"; if (!byVal[key]) { byVal[key] = []; ord.push(key); } byVal[key].push(trimName(v, v.trims[i])); });
+      body = ord.map(function(key){ return "<div><b>" + esc(fmtV(r[2], key)) + "</b>: " + esc(byVal[key].join(", ")) + "</div>"; }).join("");
+    }
+    h3 += '<div class="ans"><div class="a">' + esc(r[2]) + '</div><div class="vals">' + body + "</div></div>";
+  });
+  var eq = [];
+  v.pk.forEach(function(p){
+    if (!specTok.every(function(w){ return hit(p[0].toLowerCase(), w); })) return;
+    var sx = [], ox = [];
+    idx.forEach(function(i){ var x = p[1][i]; if (!x) return; (std(x) || x.charAt(0)==="S" ? sx : ox).push(trimName(v, v.trims[i]) + (priceOf(x) && !std(x) ? " (+" + money(priceOf(x)) + ")" : "")); });
+    if (sx.length || ox.length) eq.push([p[0], sx, ox]);
+  });
+  if (eq.length){
+    h3 += '<div class="group">Equipment and options</div>';
+    eq.slice(0, 25).forEach(function(e){
+      h3 += '<div class="ans"><div class="a">' + esc(e[0]) + '</div><div class="vals">' + (e[1].length ? "<div>Standard or included: " + esc(e[1].join(", ")) + "</div>" : "") + (e[2].length ? "<div>Available: " + esc(e[2].join(", ")) + "</div>" : "") + "</div></div>";
+    });
+  }
+  if (!n && !eq.length) h3 += '<div class="empty">Nothing found for "' + esc(specTok.join(" ")) + '". ' + (specTok.some(function(w){ return /^(mpg|mileage|economy|fuel)$/.test(w); }) ? "This model may not publish fuel economy (heavy-duty trucks, some vans and EVs have no EPA mpg number). " : "") + 'Try fewer words, or open a trim and use its filter.</div>';
+  if (n > 40) h3 += '<p class="muted">Showing 40 of ' + n + " matching rows. Add a word to narrow it.</p>";
+  return h3;
+}
+
+/* ---------- wiring ---------- */
+function viewBrands(){
+  var h = '<h2 class="q">Which brand?</h2><div class="list">';
+  ["jeep","ram","dodge","chrysler","fiat","alfa"].forEach(function(k){ h += '<button class="opt bt" style="background:' + BRANDS[k].color + '" data-brand="' + k + '"><div><div class="t">' + BRANDS[k].label + '</div><div class="s">' + esc(BRANDS[k].sub) + "</div></div></button>"; });
+  return h + "</div>";
+}
+function loadData(k, n){
+  var url = BRANDS[k].file + (n ? "?r=" + Date.now() : "");
+  return fetch(url, n ? { cache: "no-store" } : undefined).then(function(r){
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).catch(function(err){
+    if (n >= 2) throw err;
+    return new Promise(function(res){ setTimeout(res, 700 * (n + 1)); }).then(function(){ return loadData(k, n + 1); });
+  });
+}
+function showLoadError(k, err){
+  $("main").innerHTML = '<div class="note">The ' + BRANDS[k].label + ' trim data did not load. Check your connection, then tap Try again.<div class="actions"><button class="btn" data-retry="' + k + '">Try again</button></div><div class="muted" style="font-size:12px;margin-top:6px">' + esc(String(err && err.message || err)) + "</div></div>";
+}
+function pickBrand(k, keepQ){
+  BR = BRANDS[k]; D = CACHE[k] || null; setTheme(k);
+  S.view = "home"; S.name = ""; S.year = 0; S.ti = -1; S.ci = -1; S.c2 = -1; S.all = false; S.from = "";
+  if (!keepQ){ S.q = ""; $("q").value = ""; }
+  $("stamp").textContent=""; $("foot").textContent=""; $("q").placeholder = fresh?"Search model, trim or feature":BR.ph;
+  if (D){ finishLoad(); render(); return; }
+  $("main").innerHTML = '<div class="empty">Loading ' + BR.label + " trims…</div>";
+  loadData(k, 0).then(function(d){
+    CACHE[k] = d;
+    if (BR === BRANDS[k]){
+      try {
+        D = d; finishLoad();
+        if (PENDING && PENDING.k===k){
+          var mm = models()[PENDING.name];
+          if (mm){ S.name = PENDING.name; var yy = +PENDING.year; S.year = mm[yy] ? yy : Math.max.apply(null, Object.keys(mm).map(Number)); S.view = "model"; }
+          if(mm && PENDING.t!=null && vehicle(S.name,S.year).trims[PENDING.t]){S.ti=PENDING.t;S.view="sheet"}
+          PENDING = null;
+        }
+        render();
+      } catch (e) { showLoadError(k, "Display error: " + (e && e.message)); }
+    }
+  }).catch(function(err){ if (BR === BRANDS[k]) showLoadError(k, err); });
+}
+function setTheme(k){
+  if (k) document.documentElement.setAttribute("data-tb", k); else document.documentElement.removeAttribute("data-tb");
+  $("tc").setAttribute("content", k ? BRANDS[k].color : "#243782");
+}
+function finishLoad(){
+  var dt = new Date(D.scraped);
+  $("stamp").textContent = BR.site + " data";
+  var ds = dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" });
+  $("foot").textContent = "Source: the Compare Models tool on " + BR.site + ". MSRP only; excludes destination, taxes and fees. Verify on " + BR.site + " before quoting." + BR.note + " Data as of " + ds + ".";
+}
+function detectBrand(q){
+  if(/\b(pro\s?master|chassis cab)\b/i.test(q))return "ram";
+  var tk = tokens(q);
+  for (var i = 0; i < tk.length; i++) for (var k in HINTS) if ((" " + HINTS[k] + " ").indexOf(" " + tk[i] + " ") > -1) return k;
+  return null;
+}
+var PENDING = null;
+function curKey(){ for (var k in BRANDS) if (BR === BRANDS[k]) return k; return ""; }
+function syncHash(){
+  try {
+    var k = curKey(), h = "";
+    if (k){ h = "#" + k; if (S.name && S.view !== "home"){ h += "/" + encodeURIComponent(S.name); if (S.year) h += "/" + S.year; } }
+    if (location.hash !== h) history.replaceState(null, "", h || (location.pathname + location.search));
+  } catch (e) {}
+}
+function render(){
+  var key=detectBrand(S.q);
+  if(key && key!==curKey()){pickBrand(key,true);return}
+  syncHash();
+  var q = S.q.trim(), h;
+  if (!BR){
+    if (q){ var bk = detectBrand(q); if (bk){ pickBrand(bk, true); return; } }
+    $("main").innerHTML = (q ? '<p class="muted">Pick a brand first, or start with a model name like "Compass" or "Charger".</p>' : "") + viewBrands(); enhance(); window.scrollTo(0, 0); return;
+  }
+  if (!D) return;
+  if (q) h = crumbs(["Search results"], "clearq") + viewAsk(q);
+  else if (S.view === "home") h = viewHome();
+  else if(S.view==="years")h=crumbs([BR.label,S.name],"home")+'<h2 class="q">Choose a year</h2><div class="list">'+Object.keys(models()[S.name]).sort().reverse().map(y=>'<button class="opt" data-year="'+y+'"><span class="t">'+y+' '+esc(S.name)+'</span><span class="s">'+models()[S.name][y].trims.length+' trims ›</span></button>').join("")+'</div>';
+  else if (S.view === "model") h = viewModel();
+  else if (S.view === "sheet") h = viewSheet();
+  else if (S.view === "pickcmp") h = viewPickCmp();
+  else if (S.view === "pickcmp3") h = viewPickCmp3();
+  else if (S.view === "new") h = viewNew();
+  else h = viewCompare();
+  $("main").innerHTML = h; enhance();
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-brand],[data-model],[data-trim],[data-perf],[data-year],[data-askyear],[data-go],[data-cmp],[data-add3],[data-rm3],[data-c2],[data-diff],[data-step],[data-retry],[data-full]");
+  if (!el) return;
+  if(el.dataset.go==="brands"){guideState.clear();PENDING=null;comparing=false;S.view="home"}
+  if(el.dataset.trim!=null && comparing){comparing=false;S.c2=-1;S.ti=+el.dataset.trim;S.view="pickcmp";S.q=$("q").value="";render();return}
+  if(el.dataset.go && ["pickcmp","sheet","model","compare","new"].includes(el.dataset.go)) S.q=$("q").value="";
+  if (el.dataset.brand){ PENDING=null;pickBrand(el.dataset.brand); return; }
+  if (el.dataset.go === "brands"){ BR = null; D = null; setTheme(null); S.q = ""; $("q").value = ""; $("q").placeholder = "Find a model or trim: Compass Limited towing, Charger Scat Pack, 1500 Laramie"; $("stamp").textContent = ""; $("foot").textContent = ""; render(); return; }
+  if (el.dataset.retry){ pickBrand(el.dataset.retry, true); return; }
+  if (el.dataset.step){ S.q=$("q").value=""; S.via = true; S.c2 = -1; S.ci = +el.dataset.step; S.view = "compare"; S.all = false; render(); return; }
+  if (el.dataset.model){ guideState.clear(); S.from = ""; S.name = el.dataset.model; var ys = Object.keys(models()[S.name]).map(Number).sort(); if (!S.year || !models()[S.name][S.year]) S.year = ys[ys.length-1]; S.view = fresh ? "years" : "model"; S.q = ""; $("q").value = ""; }
+  else if (el.dataset.year){ if(S.view==="years")S.view="model"; S.year = +el.dataset.year; if (S.q){ var keep = S.q.replace(/\b20(25|26|27)\b/g,"").trim(); S.q = keep + " " + S.year; $("q").value = S.q; } }
+  else if (el.dataset.askyear){ var kq = S.q.replace(/\b20(25|26|27)\b/g,"").trim(); S.q = kq + " " + el.dataset.askyear; $("q").value = S.q; }
+  else if (el.dataset.perf){ var pp = el.dataset.perf.split("|"); S.name = pp[0]; S.year = +pp[1]; S.ti = +pp[2]; S.c2 = -1; S.from = ""; S.view = "sheet"; S.q = ""; $("q").value = ""; }
+  else if (el.dataset.trim){ S.c2 = -1; S.from = ""; S.ti = +el.dataset.trim; S.view = "sheet"; S.q = ""; $("q").value = ""; }
+  else if (el.dataset.add3){ S.view = "pickcmp3"; }
+  else if (el.dataset.rm3){ S.c2 = -1; S.view = "compare"; }
+  else if (el.dataset.c2){ S.c2 = +el.dataset.c2; S.view = "compare"; S.all = false; }
+  else if (el.dataset.cmp){ S.via = false; S.c2 = -1; S.ci = +el.dataset.cmp; S.view = "compare"; S.all = false; }
+  else if (el.dataset.full){ S.full = !S.full; el.setAttribute("aria-pressed", S.full); el.textContent = S.full ? "Hide empty rows" : el.dataset.lbl; var vv = vehicle(S.name, S.year); $("sheetbody").innerHTML = sheetBody(vv, S.ti, ($("tf").value || "").trim().toLowerCase()); return; }
+  else if (el.dataset.diff){ S.all = el.dataset.diff === "1"; var y0 = window.scrollY; render(); window.scrollTo(0, y0); return; }
+  else if (el.dataset.go === "clearq"){ S.view="home"; S.q = ""; $("q").value = ""; }
+  else if (el.dataset.go){ S.view = el.dataset.go; if (S.view === "home") { S.q = ""; $("q").value = ""; } }
+  render();
+});
+$("q").addEventListener("input", function(e){ PENDING=null; S.q = e.target.value; S.view="home"; S.ti=-1; S.from=""; render(); });
+$("askform").addEventListener("submit", function(e){ e.preventDefault(); });
+$("clear").addEventListener("click", function(){ S.q = ""; $("q").value = ""; render(); });
+document.addEventListener("input", function(e){
+  if (e.target.id !== "tf") return;
+  var v = vehicle(S.name, S.year);
+  var fv = e.target.value.trim().toLowerCase();
+  $("sheetbody").innerHTML = sheetBody(v, S.ti, fv);
+  if (fv && !S.tfOn){ var hh = (document.querySelector("header.top").offsetHeight || 0) + (document.querySelector(".crumbs").offsetHeight || 0); window.scrollTo({ top: Math.max(0, $("sheetbody").getBoundingClientRect().top + window.scrollY - hh - 8), behavior: "smooth" }); }
+  S.tfOn = !!fv;
+  var fb = $("fullbtn"); if (fb) fb.parentNode.style.display = fv ? "none" : "";
+});
+
+var fresh=true,comparing=false, saved=readList('saved'),recents=readList('recent'),panel=false
+function readList(k){try{return JSON.parse(localStorage['field2'+k]||'[]')}catch{return []}}
+function persist(){try{localStorage.field2saved=JSON.stringify(saved);localStorage.field2recent=JSON.stringify(recents)}catch{}}
+function toggleMode(){fresh=!fresh;document.body.classList.toggle('fresh',fresh);$('mode').textContent=fresh?'Original view':'Redesign';if(!fresh)comparing=false;let y=scrollY;render();scrollTo(0,y)}
+function svg(d){return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
+var icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21','M3 7H21L17 3M21 17H3L7 21','M6 3H18V21L12 17L6 21Z']
+$('askform').insertAdjacentHTML('afterbegin','<span class="lens">'+svg(icons[1])+'</span>')
+function dock(n){$('dock').innerHTML=['Home','Search','Compare','Saved'].map((s,i)=>'<button class="'+(i===n?'active':'')+'" onclick="navigate('+i+')">'+svg(icons[i])+s+'</button>').join('')}
+function links(a,k){return '<div class="list">'+a.map((x,i)=>'<button class="opt" onclick="restore('+k+'['+i+'])"><div><div class="t">'+esc(x.title)+'</div><div class="s">'+esc(x.year+' · '+x.name)+'</div></div>›</button>').join('')+'</div>'}
+function restore(x){comparing=false;PENDING=null;pickBrand(x.k);if(!D){PENDING=x;return}S.name=x.name;S.year=x.year;S.ti=x.t;S.view='sheet';render()}
+function navigate(n){
+ if(n===0){PENDING=null;document.querySelector('.hometitle').click();return}
+ if(n===1){if(panel){if(D)finishLoad();$('q').value=S.q;render()};scrollTo(0,0);$('q').focus();$('q').select();dock(1);return}
+ if(n===2){
+ if(!panel&&$('tf')){comparing=false;S.q=$('q').value='';S.view='pickcmp';render();return}
+ if(!panel&&S.view==='compare'&&BR&&!S.q){scrollTo(0,0);return}
+ navigate(0);comparing=true;render();return}
+ $('main').classList.remove('featureMode');panel=true;comparing=false;dock(3);$('stamp').textContent='';$('foot').textContent='';$('q').value='';
+ $('main').innerHTML='<div class="crumbs"><button class="back" onclick="if(D)finishLoad();$(\'q\').value=S.q;render()">← Back</button>'+homeControl()+'</div><h2 class="q">Saved trims</h2>'+(saved.length?links(saved,'saved'):'<p>Open a trim and tap Save trim to keep it here on this device.</p>')+'<h2 class="q">Recently viewed</h2>'+(recents.length?links(recents,'recents'):'<button class="btn" onclick="navigate(0)">Browse vehicles</button>');scrollTo(0,0)
+}
+function markTrim(){let x=recents[0],i=saved.findIndex(y=>y.uid===x.uid);if(i<0)saved.unshift(x);else saved.splice(i,1);persist();$('bookmark').textContent=i<0?'Saved ✓':'Save trim'}
+function enhance(){
+ $("main").classList.remove("featureMode");
+ panel=false;let m=$('main');$('q').placeholder=fresh?'Search all models and trims':BR?BR.ph:'Find a model or trim: Compass Limited towing, Charger Scat Pack, 1500 Laramie'
+ if(!fresh)return
+ if(S.view==='pickcmp' && !S.q && vehicle(S.name,S.year).trims.length===1)m.insertAdjacentHTML('beforeend','<p>Only one trim is listed for this year. Choose another model year to compare trims.</p><button class="btn" data-go="years">Choose a year</button>')
+ dock(comparing||['compare','pickcmp','pickcmp3'].includes(S.view)?2:S.q?1:0)
+ const heading=m.querySelector('h2.q')
+ if(!BR){
+ if(heading)heading.textContent='Choose a brand'
+ m.querySelectorAll('.bt').forEach((b,i)=>{b.style.setProperty('--mark',BRANDS[b.dataset.brand].color);b.insertAdjacentHTML('afterbegin',car(i));if(i===3)b.querySelector('.s').textContent='Pacifica · Voyager LX (2026)'})
+ if(!S.q&&!comparing)m.insertAdjacentHTML('beforeend', (recents.length?'<h2 class="q">Recently viewed</h2>'+links(recents.slice(0,3),'recents'):'')+'<p class="helper">Private prototype · Dec 14, 2026 catalog</p>')
+ }else if(!S.q&&heading){
+ if(S.view==='home')heading.textContent=BR.label+' models'
+ if(S.view==='model'){heading.textContent=S.year+' '+S.name;let back=m.querySelector('.back');if(back)back.dataset.go='years'
+ }}
+ if(m.querySelector('[data-trim],[data-cmp],[data-c2]')&&S.name&&vehicle(S.name,S.year)){
+ const list=m.querySelector('[data-trim],[data-cmp],[data-c2]').closest('.list')
+ if(list)groupOptions(list,vehicle(S.name,S.year))
+ }
+ if(comparing&&!$('tf'))m.insertAdjacentHTML('afterbegin','<div class="note">Choose the first trim to compare. <button class="back" onclick="comparing=false;render()">Cancel</button></div>')
+ if($('tf')){
+ let v=vehicle(S.name,S.year),t=v.trims[S.ti],x={k:curKey(),name:S.name,year:S.year,t:S.ti,title:title(t.n),uid:v.id+'|'+t.id+'|'+S.ti}
+ recents=[x,...recents.filter(y=>y.uid!==x.uid)].slice(0,8);persist()
+ let has=saved.some(y=>y.uid===x.uid)
+ let talk=g(v,"Seating capacity",S.ti)
+ $('tf').insertAdjacentHTML('afterend','<div class="quick"><button id="bookmark" class="pill" onclick="markTrim()">'+(has?'Saved ✓':'Save trim')+'</button>'+(v.trims.length>1?'<button class="pill" data-go="pickcmp">Compare trims</button>':'')+'<button class="pill" data-go="model">All trims</button></div>')
+ }
+ featurePanel()
+}
+
+loadPerf();
+loadImgs();
+(function(){
+  var m = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (m[0] && BRANDS[m[0]]){ if (m[1]) PENDING = { k:m[0],name: m[1], year: m[2] || 0 }; pickBrand(m[0]); }
+  else render();
+})();
+
+var HDR_HID = false;
+function setHH(){ var h = document.querySelector("header.top"), c = document.querySelector(".crumbs"); if (!h) return; var hh = h.offsetHeight, hv = HDR_HID ? 0 : hh, R = document.documentElement.style; h.style.top = HDR_HID ? (-hh - 4) + "px" : "0px"; R.setProperty("--hh", hh + "px"); R.setProperty("--hv", hv + "px"); R.setProperty("--stk", (hv + (c ? c.offsetHeight : 0)) + "px"); }
+(function(){ var last = window.scrollY; window.addEventListener("scroll", function(){ var y = window.scrollY, d = y - last; if (Math.abs(d) < 8) return; var want = y > 140 && d > 0 && !(document.activeElement && document.activeElement.id === "q"); if (d < 0 || y < 60) want = false; last = y; if (want !== HDR_HID){ HDR_HID = want; setHH(); } }, { passive: true }); })();
+var cro = window.ResizeObserver ? new ResizeObserver(setHH) : null;
+new MutationObserver(function(){ setHH(); setTimeout(setHH, 150); if (cro){ cro.disconnect(); var c = document.querySelector(".crumbs"); if (c) cro.observe(c); } }).observe(document.getElementById("main"), { childList: true });
+setHH(); if (window.ResizeObserver) new ResizeObserver(setHH).observe(document.querySelector("header.top")); window.addEventListener("resize", setHH); window.addEventListener("load", setHH); if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHH);
+(function(){ var b = document.getElementById("totop"); function upd(){ b.classList.toggle("show", window.scrollY > 300); } window.addEventListener("scroll", upd, {passive:true}); upd(); b.addEventListener("click", function(){ var r = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; window.scrollTo({top:0, behavior: r ? "auto" : "smooth"}); }); })();
+</script>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+</script></body>
+</html>
