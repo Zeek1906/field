@@ -201,6 +201,17 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 </style><style>
 .featurePanel{margin:12px 0;background:white;padding:12px;border:1px solid #cad9e2;border-radius:14px;color:#102740}.hero .featurePanel{border:0;padding:0}.featureTitle,.topics,.specLine{display:flex;align-items:center;justify-content:space-between;gap:6px}.featureTitle{font-weight:720;letter-spacing:-.3px}.featurePanel button:not(.btn){background:#e6f3f2;color:#095d60;border:0;font:650 14px system-ui;cursor:pointer;border-radius:10px;min-height:44px;padding:5px 8px}.featurePanel .topics{margin-top:8px}.topics button{flex:1}.topics button[aria-pressed=true]:not(.btn){background:#105d64;color:white}.featurePanel .filter{font-size:16px;padding:11px 8px;margin-top:6px}.featurePanel input::placeholder{font-size:14px}.featureHits{font-size:15px;overflow-wrap:anywhere}.featureHits h3{font:700 16px system-ui;color:#105d64;margin:18px 0 6px}.specLine,.featureHits li{border-top:1px solid #dfebef;padding:9px 0}.specLine b{text-align:right}.featureHits ul{padding:0;list-style:none;margin:0}.featureHits details{border-top:1px solid #deeaed}.featureHits summary{display:list-item;font:650 15px system-ui;cursor:pointer;padding:13px 0}.featureHits small{display:block;font:400 14px system-ui;color:#445c70;margin:5px 0 0 14px}.featureHits p{font-size:13px;color:#506478}.featureMode>.featurePanel~*,.featureMode>.hero~*,.featureMode .hero>.featurePanel~*{display:none!important}.featureHits .btn{width:100%;margin:10px 0}
 
+
+/* phone fix: long price no longer squeezes model names into one-letter columns */
+.fresh .opt .t,.fresh .opt .s{overflow-wrap:break-word;word-break:normal;hyphens:none}
+@media (max-width:400px){input::placeholder{font-size:14px}}
+@media (max-width:520px){
+ .fresh .list .opt{flex-wrap:wrap;row-gap:4px}
+ .fresh .list .opt>div:first-child{flex:1 1 170px;min-width:0}
+ .fresh .list .opt .p,.fresh .list .opt.family .p{flex:1 1 100%;max-width:none;text-align:left;order:3;white-space:normal;min-width:0}
+ .fresh .list .opt:after{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+ .fresh .list .opt{position:relative;padding-right:30px}
+}
 </style><script>
 function featureMatch(q,label,section='',value='',group=''){
  const text=(label+' '+value).toLowerCase(),name=label.toLowerCase()
