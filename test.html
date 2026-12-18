@@ -1018,6 +1018,24 @@ function setTheme(k){
   if (k) document.documentElement.setAttribute("data-tb", k); else document.documentElement.removeAttribute("data-tb");
   $("tc").setAttribute("content", k ? BRANDS[k].color : "#243782");
 }
+/* Home "Data as of": reads only the first bytes of each data file (the scraped date is the first key), shows the OLDEST date across brands, so it updates itself after every weekly refresh. */
+var ASOF=null;
+function stampAsOf(){
+  var el=$('asof'); if(!el)return;
+  if(ASOF){ el.textContent=ASOF; return; }
+  var keys=['jeep','ram','dodge','chrysler','fiat','alfa'];
+  Promise.all(keys.map(function(k){
+    var ac=new AbortController();
+    return fetch(BRANDS[k].file,{signal:ac.signal}).then(function(r){
+      var rd=r.body.getReader();
+      return rd.read().then(function(x){ ac.abort(); var t=new TextDecoder().decode(x.value||new Uint8Array()); var m=t.match(/"scraped"\s*:\s*"([^"]+)"/); return m?new Date(m[1]).getTime():null; });
+    }).catch(function(){ return null; });
+  })).then(function(a){
+    a=a.filter(function(x){ return x&&!isNaN(x); }); if(!a.length)return;
+    ASOF='Data as of '+new Date(Math.min.apply(null,a)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Chicago'});
+    var e=$('asof'); if(e)e.textContent=ASOF;
+  });
+}
 function finishLoad(){
   var dt = new Date(D.scraped);
   $("stamp").textContent = BR.site + " data";
@@ -1130,7 +1148,7 @@ function enhance(){
  if(!BR){
  if(heading)heading.textContent='Choose a brand'
  m.querySelectorAll('.bt').forEach((b,i)=>{b.style.setProperty('--mark',BRANDS[b.dataset.brand].color);b.insertAdjacentHTML('afterbegin',car(i));if(i===3)b.querySelector('.s').textContent='Pacifica · Voyager LX (2026)'})
- if(!S.q&&!comparing)m.insertAdjacentHTML('beforeend', (recents.length?'<h2 class="q">Recently viewed</h2>'+links(recents.slice(0,3),'recents'):'')+'<p class="helper">Private prototype · Dec 14, 2026 catalog</p>')
+ if(!S.q&&!comparing)m.insertAdjacentHTML('beforeend', (recents.length?'<h2 class="q">Recently viewed</h2>'+links(recents.slice(0,3),'recents'):'')+'<p class="helper" id="asof"></p>')+(stampAsOf(),'')
  }else if(!S.q&&heading){
  if(S.view==='home')heading.textContent=BR.label+' models'
  if(S.view==='model'){heading.textContent=S.year+' '+S.name;let back=m.querySelector('.back');if(back)back.dataset.go='years'
