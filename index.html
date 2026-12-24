@@ -596,13 +596,31 @@ var ICONS = {
   options: '<path d="M12 5v14M5 12h14"/>'
 };
 function secHead(key, label, n){ return '<summary><span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[key] + '</svg></span><span class="stt">' + label + '</span><span class="n">' + n + "</span></summary>"; }
+/* Conflict check: a spec row says No/None, but the same trim's equipment list has a matching item marked standard. Brand data disagrees with itself, so we show both instead of a bare No. */
+var CSTOP = {and:1,the:1,with:1,for:1,power:1,system:1,control:1,assist:1,package:1,pwr:1,"mopar®":1}, CQ = {front:1,rear:1,driver:1,passenger:1,second:1,third:1,"2nd":1,"3rd":1,row:1};
+function ctoks(s){ var a = {}, q = {}; (String(s).toLowerCase().match(/[a-z0-9]+/g) || []).forEach(function(w){ if (CQ[w]) q[w] = 1; else if (!CSTOP[w] && w.length > 2) a[w] = 1; }); return {a:a, q:q}; }
+function conflict(v, i, desc, x){
+  if (!/^(No|None)$/i.test(String(x).trim())) return null;
+  var r = ctoks(desc), ra = Object.keys(r.a); if (ra.length < 2) return null;
+  var back = r.q.rear || r.q.second || r.q["2nd"], fr = r.q.front, th = r.q.third || r.q["3rd"];
+  for (var k = 0; k < v.pk.length; k++){
+    var p = v.pk[k], c = p[1][i]; if (!c || !(std(c) || c.charAt(0) === "S")) continue;
+    if (/^(delete|non|no)\b|\bdelete\b/i.test(p[0])) continue;
+    var t = ctoks(p[0]), tb = t.q.rear || t.q.second || t.q["2nd"];
+    if (th && !(t.q.third || t.q["3rd"])) continue; if (back && !tb) continue; if (fr && !t.q.front) continue; if (!back && !fr && !th && (r.q.driver || r.q.passenger) && !(t.q.driver || t.q.passenger)) continue;
+    var hit = ra.filter(function(w){ return t.a[w]; }).length;
+    if (hit === ra.length || (hit >= 3 && hit / ra.length >= 0.75)) return p[0];
+  }
+  return null;
+}
 function secRows(v, i, sec, f, full){
   var groups = {}, order = [], hidden = 0;
   v.rows.forEach(function(r){
     if (r[0] !== sec) return;
     var x = val(r, i); if (x === "" || x === undefined) return;
+    var cf = conflict(v, i, r[2], x); if (cf) x = "Conflict: spec grid says " + x + ", but the equipment list shows \u201c" + cf + "\u201d as standard. Verify before quoting.";
     if (f && !fmatch(f, r[2] + " " + x + " " + r[1] + " " + secLabel(r[0]))) return;
-    if (!f && !full && FILLER.test(String(x).trim())) { hidden++; return; }
+    if (!cf && !f && !full && FILLER.test(String(x).trim())) { hidden++; return; }
     if (!groups[r[1]]) { groups[r[1]] = []; order.push(r[1]); }
     groups[r[1]].push([r[2], x]);
   });
