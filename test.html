@@ -199,7 +199,7 @@ footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
 <style>
 .guideChooser{margin:14px 0 8px}.chooseBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.chooseBar strong{font-size:17px;line-height:1.2}.flatToggle,.trailBack{background:none;border:none;color:#105d64;min-height:44px;font:650 14px system-ui;cursor:pointer;text-align:right;padding:4px}.trailBack{text-align:left;border-radius:9px;background:#e1f2f0;padding:8px 12px;margin-top:6px}.guideChooser input.filter{margin:0;width:100%;background:white;color:#102740;border:1px solid #bdccd7;padding:11px 12px;border-radius:12px}.matchCount{font-size:13px;color:#526579;margin:8px 0}.fresh .opt.family{border-left:4px solid #15746c}.fresh .family .p{font-size:14px;color:#105d64;flex-shrink:0;max-width:40%}.fresh .list .opt .p{flex-shrink:0;white-space:nowrap;overflow-wrap:normal}.fresh .list .opt.family .p{white-space:normal;min-width:75px}.fresh .family .s{line-height:1.45}.fresh .opt .t{overflow-wrap:anywhere}
 </style><style>
-.featurePanel{margin:12px 0;background:white;padding:12px;border:1px solid #cad9e2;border-radius:14px;color:#102740}.hero .featurePanel{border:0;padding:0}.featureTitle,.topics,.specLine{display:flex;align-items:center;justify-content:space-between;gap:6px}.featureTitle{font-weight:720;letter-spacing:-.3px}.featurePanel button:not(.btn){background:#e6f3f2;color:#095d60;border:0;font:650 14px system-ui;cursor:pointer;border-radius:10px;min-height:44px;padding:5px 8px}.featurePanel .topics{margin-top:8px}.topics button{flex:1}.topics button[aria-pressed=true]:not(.btn){background:#105d64;color:white}.featurePanel .filter{font-size:16px;padding:11px 8px;margin-top:6px}.featurePanel input::placeholder{font-size:14px}.featureHits{font-size:15px;overflow-wrap:anywhere}.featureHits h3{font:700 16px system-ui;color:#105d64;margin:18px 0 6px}.specLine,.featureHits li{border-top:1px solid #dfebef;padding:9px 0}.specLine b{text-align:right}.featureHits ul{padding:0;list-style:none;margin:0}.featureHits details{border-top:1px solid #deeaed}.featureHits summary{display:list-item;font:650 15px system-ui;cursor:pointer;padding:13px 0}.featureHits small{display:block;font:400 14px system-ui;color:#445c70;margin:5px 0 0 14px}.featureHits p{font-size:13px;color:#506478}.featureMode>.featurePanel~*,.featureMode>.hero~*,.featureMode .hero>.featurePanel~*{display:none!important}.featureHits .btn{width:100%;margin:10px 0}
+.featurePanel{margin:12px 0;background:white;padding:12px;border:1px solid #cad9e2;border-radius:14px;color:#102740}.hero .featurePanel{border:0;padding:0}.featureTitle,.topics,.specLine{display:flex;align-items:center;justify-content:space-between;gap:6px}.featureTitle{font-weight:720;letter-spacing:-.3px}.featurePanel button:not(.btn){background:#e6f3f2;color:#095d60;border:0;font:650 14px system-ui;cursor:pointer;border-radius:10px;min-height:44px;padding:5px 8px}.featurePanel .topics{margin-top:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.topics button{min-height:46px!important;white-space:normal;line-height:1.2;padding:6px 8px!important}.topics button[hidden]{display:none}.topics .moreb{grid-column:1/-1;background:transparent!important;border:1px solid #cad9e2!important}.topicHint{font:600 14px system-ui;color:#445c70;margin:12px 0 0}@media(min-width:600px){.featurePanel .topics{grid-template-columns:repeat(3,minmax(0,1fr))}}.topics button[aria-pressed=true]:not(.btn){background:#105d64;color:white}.featurePanel .filter{font-size:16px;padding:11px 8px;margin-top:6px}.featurePanel input::placeholder{font-size:14px}.featureHits{font-size:15px;overflow-wrap:anywhere}.featureHits h3{font:700 16px system-ui;color:#105d64;margin:18px 0 6px}.specLine,.featureHits li{border-top:1px solid #dfebef;padding:9px 0}.specLine b{text-align:right}.featureHits ul{padding:0;list-style:none;margin:0}.featureHits details{border-top:1px solid #deeaed}.featureHits summary{display:list-item;font:650 15px system-ui;cursor:pointer;padding:13px 0}.featureHits small{display:block;font:400 14px system-ui;color:#445c70;margin:5px 0 0 14px}.featureHits p{font-size:13px;color:#506478}.featureMode>.featurePanel~*,.featureMode>.hero~*,.featureMode .hero>.featurePanel~*{display:none!important}.featureHits .btn{width:100%;margin:10px 0}
 
 
 /* phone fix: long price no longer squeezes model names into one-letter columns */
@@ -220,12 +220,27 @@ html[data-tb="jeep"] body.fresh{--brand:#1e4544}html[data-tb="ram"] body.fresh{-
 html[data-tb] .fresh .list .opt[data-model],html[data-tb] .fresh .opt.family{border-left:7px solid var(--brand)}
 html[data-tb] .fresh .crumbs{border-bottom:3px solid var(--brand)}
 </style><script>
+var TOPICS=[
+ {k:'Towing & payload',al:['tow','towing','trailer','hitch','payload','tow payload'],t:function(n,s){return s!=='warranty'&&/\b(tow|towing|trailer|hitch|5th wheel|fifth wheel|gooseneck|gcwr|payload|gross combined weight)\b/.test(n)}},
+ {k:'Engine & MPG',al:['engine','mpg','fuel economy','mileage','horsepower','transmission'],t:function(n,s){return s!=='warranty'&&(/^(engine liters|horsepower|torque|transmission|drive type|fuel economy|fuel tank|recommended fuel)/.test(n)||(/(\d\.\d ?l\b|\bengine\b|\bhemi\b|cummins|\bturbo\b|hybrid|phev|transmission|\bmpg\b|etorque|pentastar|hurricane|\bv6\b|\bv8\b|\bi4\b|\bi6\b|horsepower|\btorque\b)/.test(n)&&!/(badge|decal|controller|hood|gray|grey|color|hour meter|temperature gauge)/.test(n)))}},
+ {k:'Seats & comfort',al:['seat','seats','seating','comfort'],t:function(n,s){return s!=='warranty'&&/\bseats?\b|\bseating\b|captain|massag|lumbar|bench|headrest|heated steering|ventilated|heated (front|rear|second|2nd)/.test(n)&&!/(belt|airbag|air bag|curtain|child|occupant|sensor|restraint)/.test(n)}},
+ {k:'Screen & tech',al:['screen','tech','technology','infotainment','touchscreen'],t:function(n,s){return s!=='warranty'&&/touch ?screen|uconnect|infotainment|carplay|android auto|wi ?fi|hot ?spot|navigation|\bnav\b|wireless charging|\busb\b|head up display|digital (cluster|display|rear|instrument)|driver display|\balexa\b|bluetooth|voice activated (audio|phone|control)|telematics|information center|instrument cluster|\bdisplay\b|\bscreens?\b|entertainment/.test(n)&&!/(outside temperature|temperature display)/.test(n)}},
+ {k:'Driver aids',al:['driver aids','cruise','lane','adaptive cruise'],t:function(n,s){return s!=='warranty'&&/\bcruise\b|\blane\b|collision|blind spot|cross path|cross traffic|pedestrian|emergency brak|driver attention|drowsy|traffic sign|park assist|parksense|trailer (sway|detection)|auto(matic)? high ?beam|\bassist\b|adaptive/.test(n)&&!/(handle|damping|suspension|steering|grab|step assist|assist step)/.test(n)}},
+ {k:'Cargo & bed',al:['bed','cargo','tailgate','truck bed'],t:function(n,s){return s!=='warranty'&&(/\b(bed|cargo|tailgate|tonneau|rambox|bedliner|liftgate|pickup box|truck bed)\b|roof rack|cross ?rails?|crossbar|tie downs?/.test(n)&&!/(decal|badge|nameplate|handle)/.test(n))}},
+ {k:'Off-road & 4x4',al:['off road','offroad','4x4','4wd','awd','trail rated'],t:function(n,s){return s!=='warranty'&&/off road|4x4|4wd|trail rated|trailhawk|rock trac|selec trac|command trac|quadra|skid|locker|locking differential|tru lok|tow hook|rock rail|crawl|ground clearance|approach angle|departure angle|breakover|fording|beadlock|goodrich|\bmud\b|all terrain|sway bar disconnect|hill descent/.test(n)&&!/(badge|decal)/.test(n)}},
+ {k:'Cameras & parking',al:['camera','cameras','parking','park'],t:function(n,s){if(s==='warranty')return false;if(/mirror/.test(n)&&!/camera/.test(n))return false;return /camera|surround view|park(ing)? (sensor|assist|aid|view|sense)|parksense|parkview|backup|back up|rear view|rear vision|night vision|cargo view/.test(n)}},
+ {k:'Audio',al:['audio','sound','speakers','stereo','radio'],t:function(n,s){return s!=='warranty'&&/speaker|\baudio\b|\bsound\b|subwoofer|\bradio\b|amplif|siriusxm|harman|alpine|klipsch|mcintosh|stereo/.test(n)&&!/(insulation|deaden|\bnoise\b)/.test(n)}},
+ {k:'Warranty',al:['warranties','coverage'],t:function(n,s){return s==='warranty'}}
+],TOPIC_ORDER=['Towing & payload','Engine & MPG','Seats & comfort','Screen & tech','Safety','Driver aids','Cargo & bed','Off-road & 4x4','Cameras & parking','Audio','Wheels','Lights','Warranty'],TOPIC_KEY={}
+function tnorm(x){return x.toLowerCase().replace(/[^a-z0-9+]+/g,' ').trim()}
+TOPICS.forEach(function(tp){TOPIC_KEY[tnorm(tp.k)]=tp;tp.al.forEach(function(a){TOPIC_KEY[tnorm(a)]=tp})})
 function featureMatch(q,label,section='',value='',group=''){
  const text=(label+' '+value).toLowerCase(),name=label.toLowerCase()
  const f=q.toLowerCase().trim().replace(/\b(features?|equipment)\b/g,' ').replace(/[^a-z0-9+]+/g,' ').trim()||q.toLowerCase().trim()
  if(/^(wheels?|rims?|wheel sizes?)$/.test(f))return /\b(wheels?|rims?)\b/.test(name)&&!/(steering|flywheel|wheelbase|wheel well|wheel arch|wheelhouse|traction control|wheel drive|wheel disc|wheel brakes|wheel independent|wheel abs|wheel mounted|wheel speed|wheel suspension|wheel anti|wheel brake|wheel alignment|wheel liners|wheel flare|wheel to wheel|wheel hitch)/.test(name)
  if(/^(lights?|lighting|lamps?)$/.test(f))return /(light|lamp|high.beam|low.beam|turn signal)/.test(name)&&!/(lightweight|lighter|light duty|light gray|light grey)/.test(name)
  if(/^(safety|safety and security|driver assist|driver assistance)$/.test(f))return section==='safety'||/air.?bag|safety|blind.spot|cross.path|cross.traffic|collision|lane (keep|departure|management)|pedestrian|emergency brak|adaptive cruise|park(sense|view| assist)|backup camera|rear.view camera|stability control|traction control|anti.lock|tire pressure|child lock|side curtain|seat.?belt|driver (assist|attention)|traffic sign/.test(name)
+ const tp=TOPIC_KEY[f];if(tp)return tp.t(name.replace(/-+/g,' '),section)
  if(/^head ?(lights?|lamps?)$/.test(f))return /head ?(light|lamp)|beam/.test(name)
  const clean=x=>x.replace(/[^a-z0-9+]+/gi,' ').trim()
  return fmatch(f,clean(text+' '+group+' '+secLabel(section)))||fmatch(q.toLowerCase(),text+' '+group)
@@ -259,6 +274,17 @@ function featureHTML(d){
  }
  return html
 }
+var TCACHE={}
+function topicHas(v,i,k){
+ const key=v.id+'|'+i+'|'+k;if(key in TCACHE)return TCACHE[key]
+ const ok=x=>x!=null&&x!==''&&!/^(no|none)$/i.test(String(x).trim())
+ let r=false
+ for(const w of v.rows){if(!featureMatch(k,w[2],w[0],'',w[1]))continue;const x=Array.isArray(w[3])?(i<0?w[3].some(ok):w[3][i]):w[3];if(ok(x)){r=true;break}}
+ if(!r)for(const p of v.pk){if(featureMatch(k,p[0])&&(i<0?p[1].some(Boolean):p[1][i])){r=true;break}}
+ if(!r&&v.pc){const seen=new Set()
+  for(const p of v.pc.p){for(let j=0;j<p[1].length&&!r;j++){if(i>=0&&j!==i)continue;const ix=p[1][j];if(ix==null||ix<0||seen.has(ix))continue;seen.add(ix);if(v.pc.l[ix].some(n=>featureMatch(k,v.pc.n[n])))r=true}if(r)break}}
+ return TCACHE[key]=r
+}
 function featurePanel(){
  if(!D||!BR||!S.name)return
  const trim=$('tf'),main=$('main'),v=vehicle(S.name,S.year)
@@ -266,11 +292,13 @@ function featurePanel(){
  const panel=document.createElement('section')
  panel.className='featurePanel'
  const label=trim?'Search this trim':'Search '+S.name+' features'
- panel.innerHTML='<div class="featureTitle"><label for="featureQuery">'+esc(label)+'</label><button type="button" hidden>Clear</button></div><div class="slot"></div><div class="topics">'+['Wheels','Lights','Safety'].map(x=>'<button type="button" aria-pressed="false">'+x+'</button>').join('')+'</div><div class="featureHits"></div>'
+ const ord=TOPIC_ORDER.slice();if(BR===BRANDS.jeep){ord.splice(ord.indexOf('Off-road & 4x4'),1);ord.splice(5,0,'Off-road & 4x4')}else{ord.splice(ord.indexOf('Cargo & bed'),1);ord.splice(5,0,'Cargo & bed')}
+ const tl=ord.filter(k=>topicHas(v,trim?S.ti:-1,k))
+ panel.innerHTML='<div class="featureTitle"><label for="featureQuery">'+esc(label)+'</label><button type="button" hidden>Clear</button></div><div class="slot"></div><div class="topicHint">Or tap a topic below:</div><div class="topics">'+tl.map((x,j)=>'<button type="button" data-t="'+esc(x)+'" aria-pressed="false"'+(j>=6?' hidden data-more':'')+'>'+esc(x)+'</button>').join('')+(tl.length>6?'<button type="button" class="moreb" aria-expanded="false">More topics ▾</button>':'')+'</div><div class="featureHits"></div>'
  let input=trim||document.createElement('input')
  if(trim){trim.before(panel);panel.querySelector('label').htmlFor='tf'}
  else{main.querySelector('.crumbs').after(panel);input.id='featureQuery';input.type='search';input.className='filter'}
- input.setAttribute('aria-label',label);input.placeholder='Try wheels, lights or safety features'
+ input.setAttribute('aria-label',label);input.placeholder='Type a feature, like heated seats'
  panel.querySelector('.slot').append(input)
  const clear=panel.querySelector('.featureTitle button'),hits=panel.querySelector('.featureHits')
  let timer
@@ -279,7 +307,7 @@ function featurePanel(){
    const q=input.value.trim()
    clear.hidden=!q;hits.replaceChildren()
    main.classList.toggle('featureMode',!!q)
-   for(const b of panel.querySelectorAll('.topics button'))b.setAttribute('aria-pressed',String(b.textContent.toLowerCase()===q.toLowerCase()))
+   for(const b of panel.querySelectorAll('.topics button[data-t]'))b.setAttribute('aria-pressed',String(b.dataset.t.toLowerCase()===q.toLowerCase()))
    if(!q)return
    const empty='<p>No matching entry in this catalog. Try a different term or clear the search to browse.</p>'
    if(trim){
@@ -301,7 +329,8 @@ function featurePanel(){
          sum.textContent=title(x.t.n)||'Trim not listed'
          const desc=document.createElement('small')
          const positive=d.specs.find(a=>!FILLER.test(a[1]))
-         desc.textContent=(positive?positive.join(' · '):d.included[0]||d.options[0]||d.packages[0]||d.specs[0].join(' · '))
+         const tw=(TOPIC_KEY[tnorm(q)]||{}).k==='Towing & payload'?d.specs.filter(a=>/towing capacity|^payload/i.test(a[0])&&!FILLER.test(a[1])):[]
+         desc.textContent=(tw.length?tw.map(a=>a.join(': ')).join(' · '):positive?positive.join(' · '):d.included[0]||d.options[0]||d.packages[0]||d.specs[0].join(' · '))
          sum.append(desc);item.append(sum)
          item.ontoggle=()=>{if(!item.open||item.children.length>1)return
            const body=document.createElement('div');body.innerHTML=featureHTML(d)
@@ -320,7 +349,8 @@ function featurePanel(){
  input.oninput=e=>{e.stopPropagation();clearTimeout(timer);if(!input.value||trim)show();else timer=setTimeout(show,120)}
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur();show()}}
  clear.onclick=()=>{input.value='';show()}
- for(const b of panel.querySelectorAll('.topics button'))b.onclick=()=>{input.value=input.value===b.textContent?'':b.textContent;show()}
+ for(const b of panel.querySelectorAll('.topics button[data-t]'))b.onclick=()=>{input.value=input.value===b.dataset.t?'':b.dataset.t;show()}
+ const more=panel.querySelector('.moreb');if(more)more.onclick=()=>{const open=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',String(open));more.textContent=open?'Fewer topics ▴':'More topics ▾';for(const b of panel.querySelectorAll('[data-more]'))b.hidden=!open}
 }
 
 </script><script>
