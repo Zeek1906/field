@@ -1,6 +1,1072 @@
 {
- "CUJ202610JLJS74B_2TY|blind spot": {"std": "Blind Spot and Cross Path Detection", "by": "Field Training", "on": "2026-12-24"},
- "CUJ202610JLJS72B_2TY|blind spot": {"std": "Blind Spot and Cross Path Detection", "by": "Field Training", "on": "2026-12-24"},
- "CUJ202610JLJS74B_2TY|heated seats": {"std": "Heated Front Seats", "by": "Field Training", "on": "2026-12-24"},
- "CUJ202610JLJS72B_2TY|heated seats": {"std": "Heated Front Seats", "by": "Field Training", "on": "2026-12-24"}
+ "CUJ202610JLJS74B_2TY|blind spot": {
+  "std": "Blind Spot and Cross Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202610JLJS72B_2TY|blind spot": {
+  "std": "Blind Spot and Cross Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202610JLJS74B_2TY|heated seats": {
+  "std": "Heated Front Seats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202610JLJS72B_2TY|heated seats": {
+  "std": "Heated Front Seats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR76B_2TK|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR76B_2TK|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR76B_2TK|ventilated rear seats": {
+  "std": "Ventilated Second-Row Seats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR75C_2TZ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR75C_2TZ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH75A_2TJ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH75A_2TJ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH76D_2TD|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH76D_2TD|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM76A_2TE|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM76A_2TE|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSTM75A_2TE|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSTM75A_2TE|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR76D_2TQ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR76D_2TQ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH76E_2TX|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH76E_2TX|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR76C_2TZ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR76C_2TZ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR75B_2TK|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR75B_2TK|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR75B_2TK|ventilated rear seats": {
+  "std": "Ventilated Second-Row Seats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM75A_2TE|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM75A_2TE|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM75D_2TG|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM75D_2TG|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM76B_2TG|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM76B_2TG|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH75F_2TX|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH75F_2TX|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM75C_2TV|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJM75C_2TV|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH75E_2TD|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH75E_2TD|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSTM76A_2TE|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSTM76A_2TE|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR75D_2TQ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJR75D_2TQ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH76A_2TJ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202616WSJH76A_2TJ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR76D_2TQ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR76D_2TQ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR75C_2TZ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR75C_2TZ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJM75C_2TV|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJM75C_2TV|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJH76E_2TX|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJH76E_2TX|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJP76C_2TH|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJP76C_2TH|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJH75A_2TJ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJH75A_2TJ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJP75D_2TH|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJP75D_2TH|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJH76A_2TJ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJH76A_2TJ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR76B_2TK|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR76B_2TK|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR76B_2TK|ventilated rear seats": {
+  "std": "Ventilated Second-Row Seats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR76C_2TZ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR76C_2TZ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSTM76A_2TE|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSTM76A_2TE|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJM75A_2TE|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJM75A_2TE|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJM76A_2TE|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJM76A_2TE|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJH75F_2TX|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJH75F_2TX|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSTM75A_2TE|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSTM75A_2TE|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR75B_2TK|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR75B_2TK|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR75B_2TK|ventilated rear seats": {
+  "std": "Ventilated Second-Row Seats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR75D_2TQ|roof rack": {
+  "std": "Roof Rack",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUJ202716WSJR75D_2TQ|rear bumper step": {
+  "std": "Body-Color Rear Bumper with Step Pads",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202720DT6L91B_2TD|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202720DT1L41B_2TD|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202720DT6L98B_2TB|floor mats": {
+  "std": "Front and Rear Rubber Floor Mats by Mopar\u00ae",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202720DT1L98B_2TD|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202720DT1L91B_2TD|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202720DT6L98C_2TD|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202720DT6L41B_2TD|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202620DT6L98B_2TB|floor mats": {
+  "std": "Front and Rear Rubber Floor Mats by Mopar\u00ae",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202714DJ2L91B_2TC|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202714DJ7L91D_2TB|floor mats": {
+  "std": "Front and Rear Rubber Floor Mats by Mopar\u00ae",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202714DJ2L92B_2TC|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202714DJ7L91C_2TC|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202714DJ7L92B_2TC|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202614DJ7L91D_2TB|floor mats": {
+  "std": "Front and Rear Rubber Floor Mats by Mopar\u00ae",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202614DJ7L91C_2TC|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202614DJ7L92B_2TC|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202614DJ2L91B_2TC|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202614DJ2L92B_2TC|floor mats": {
+  "std": "Front and Rear Floor Mats",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202716DD8L63D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202716DD8L63D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202716DD8L93F_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202716DD8L64D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202716DD8L64D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202616DD8L63D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202616DD8L63D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202616DD8L93F_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202616DD8L64D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202616DD8L64D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L63D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L63D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L94E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L65D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L65D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L93E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L64D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L64D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L94E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L64D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L64D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L65D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L65D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L63D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L63D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L66D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L66D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L66D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP9L66D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202717DP4L93E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L65D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L65D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L64D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L64D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L94E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L63D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L63D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L93E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L65D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L65D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L93E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L63D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L63D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L66D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L66D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L64D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L64D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L66D_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP9L66D_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202617DP4L94E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L65C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L65C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L66C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L66C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L94E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L63C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L63C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L65C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L65C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L66C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L66C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L93F_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L64C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L64C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L94E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L64C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L64C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP5L93E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L63C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202718DP0L63C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L94E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L93F_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L64C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L64C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L65C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L65C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L66C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L66C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L93E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L66C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L66C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L94E_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L65C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L65C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L63C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L63C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L64C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP5L64C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L63C_2TZ|remote keyless entry": {
+  "std": "Remote Keyless-Entry",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202618DP0L63C_2TZ|trip computer": {
+  "std": "Traveler / Mini-Trip Computer",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF3L16B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF3L13B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF1L12B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF3L12B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF2L13B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF3L27B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF2L26B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF3L19B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF3L17B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF2L16B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF2L12B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202700VF1L13B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF1L12B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF3L19B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF2L26B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF3L12B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF3L13B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF3L16B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF2L12B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF2L13B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF3L17B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF2L16B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF3L27B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202600VF1L13B_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202501VFLL17C_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ },
+ "CUT202501VFLL16C_2TH|blind spot": {
+  "std": "Blind-Spot and Cross-Path Detection",
+  "by": "Field Training",
+  "on": "2026-12-24"
+ }
 }
