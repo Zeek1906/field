@@ -219,7 +219,7 @@ html[data-tb="jeep"] body.fresh{--brand:#1e4544}html[data-tb="ram"] body.fresh{-
 .fresh .opt.bt[data-brand] .t{color:#fff}.fresh .opt.bt[data-brand] .s{color:rgba(255,255,255,.88)}.fresh .opt.bt[data-brand]:after{color:#fff}
 html[data-tb] .fresh .list .opt[data-model],html[data-tb] .fresh .opt.family{border-left:7px solid var(--brand)}
 html[data-tb] .fresh .crumbs{border-bottom:3px solid var(--brand)}
-</style><script>
+.fs{margin:10px 0;border:1px solid #d6e2ea;border-radius:12px;background:#fff;overflow:hidden}.fs summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}.fs summary::-webkit-details-marker{display:none}.fsc{color:#53697a;font:600 14px system-ui}.bd{display:inline-block;padding:4px 10px;border-radius:999px;font:800 12px system-ui;letter-spacing:.04em;text-transform:uppercase}.bd-std{background:#dff2e7;color:#14633b}.bd-opt{background:#fff0cf;color:#7a4e00}.bd-no{background:#e8edf1;color:#4b5b68}.bd-chk{background:#ffe4d1;color:#8a3b00}.fsn small.vf{color:#14633b;font-weight:600}.fs .muted{margin:0 12px 6px;font-size:13px}.fsr{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-top:1px solid #edf2f5}.fsn{min-width:0;overflow-wrap:anywhere}.fsn small{display:block;color:#53697a;font-size:13px;margin-top:2px}.fsp{font-weight:800;white-space:nowrap;color:#7a4e00}.specLine b{white-space:nowrap;flex:none}.specLine span{min-width:0}</style><script>
 var TOPICS=[
  {k:'Towing & payload',al:['tow','towing','trailer','hitch','payload','tow payload'],t:function(n,s){return s!=='warranty'&&/\b(tow|towing|trailer|hitch|5th wheel|fifth wheel|gooseneck|gcwr|payload|gross combined weight)\b/.test(n)}},
  {k:'Engine & MPG',al:['engine','mpg','fuel economy','mileage','horsepower','transmission'],t:function(n,s){return s!=='warranty'&&(/^(engine liters|horsepower|torque|transmission|drive type|fuel economy|fuel tank|recommended fuel)/.test(n)||(/(\d\.\d ?l\b|\bengine\b|\bhemi\b|cummins|\bturbo\b|hybrid|phev|transmission|\bmpg\b|etorque|pentastar|hurricane|\bv6\b|\bv8\b|\bi4\b|\bi6\b|horsepower|\btorque\b)/.test(n)&&!/(badge|decal|controller|hood|gray|grey|color|hour meter|temperature gauge)/.test(n)))}},
@@ -266,6 +266,57 @@ function featureData(v,i,q){
  }
  return {specs,included:[...new Set(included)],options:[...new Set(options)],packages}
 }
+var VER = {};
+function verOf(v,i,desc){ return VER[v.trims[i].id + "|" + String(desc).toLowerCase()] || null; }
+function featureStatus(v,i,q){
+ const std=[],opt=[],no=[],chk=[],info=[],seen={},vfy=[]
+ const add=(arr,key,row)=>{if(seen[key])return;seen[key]=1;arr.push(row)}
+ const pkCode={};v.pk.forEach(p=>{pkCode[p[0]]=p[1][i]})
+ for(const r of v.rows){
+   const x=val(r,i)
+   if(x==null||x===''||!featureMatch(q,r[2],r[0],x,r[1]))continue
+   const fx=String(fmtV(r[2],x))
+   if(/^(no|none)$/i.test(fx.trim())){const cf=conflict(v,i,r[2],x);if(cf){const vf=verOf(v,i,r[2]);if(vf)vfy.push([cf,vf,r[2],fx.trim()]);else add(chk,'c'+r[2],[r[2],cf])}else add(no,'n'+r[2],[r[2]])}
+   else add(info,'i'+r[2],[r[2],fx])
+ }
+ const inPkg=new Set()
+ if(v.pc)for(const p of v.pc.p){
+   const ix=p[1][i]
+   if(ix==null||ix<0)continue
+   const code=pkCode[p[0]],hits=v.pc.l[ix].map(n=>v.pc.n[n]).filter(x=>x&&featureMatch(q,x))
+   for(const m of hits){
+     inPkg.add(m.toLowerCase())
+     if(incl(code))add(std,'s'+m+'|'+p[0],[m,0,p[0]]);else add(opt,'o'+m+'|'+p[0],[m,amtOf(code),p[0]])
+   }
+ }
+ for(const p of v.pk){
+   const code=p[1][i]
+   if(!code||!featureMatch(q,p[0]))continue
+   if(incl(code))add(std,'s'+p[0],[p[0]])
+   else if(!(amtOf(code)===0&&inPkg.has(p[0].toLowerCase())))add(opt,'o'+p[0],[p[0],amtOf(code),''])
+ }
+ const inPk=new Set(std.filter(a=>a[2]).map(a=>a[0].toLowerCase()));for(let k=std.length-1;k>=0;k--)if(!std[k][2]&&inPk.has(std[k][0].toLowerCase()))std.splice(k,1)
+ const stdNames=new Set(std.map(a=>a[0]))
+ const opt2=opt.filter(a=>!stdNames.has(a[0]))
+ for(const [cf,vf,desc,fx] of vfy){
+   const note=''
+   let hit=false
+   for(const a of std)if(a[0].toLowerCase()===cf.toLowerCase())hit=true
+   if(!hit)std.unshift([desc,0,'',note])
+ }
+ const chk2=chk.slice()
+ const noShow=no.filter(a=>!(std.length||opt2.length)||/\b(rear|second|2nd|third|3rd)\b/i.test(a[0]))
+ return {std,opt:opt2,no:noShow,chk:chk2,info}
+}
+function featureHTMLTrim(v,i,q){
+ const d=featureStatus(v,i,q)
+ const row=(a,kind)=>'<div class="fsr"><div class="fsn">'+esc(a[0])+(a[2]?'<small>Inside '+esc(a[2])+'</small>':'')+(a[3]?'<small class="vf">\u2713 '+esc(a[3])+'</small>':'')+(kind==='chk'?'<small>The spec grid says No, but the equipment list shows \u201c'+esc(a[1])+'\u201d as standard. Confirm on the vehicle or the brand site.</small>':'')+'</div>'+(kind==='opt'?'<div class="fsp">'+(a[1]>0?'+'+money(a[1]):a[1]<0?'\u2212'+money(-a[1])+' credit':'No extra charge')+'</div>':'')+'</div>'
+ const sec=(kind,badge,list,note)=>list.length?'<details class="fs fs-'+kind+'"'+(list.length<=12?' open':'')+'><summary><span class="bd bd-'+kind+'">'+badge+'</span><span class="fsc">'+list.length+'</span></summary>'+(note?'<p class="muted">'+note+'</p>':'')+list.map(a=>row(a,kind)).join('')+'</details>':''
+ let h=''
+ if(d.info.length)h+='<h3>Details</h3>'+d.info.map(([k,x])=>'<div class="specLine"><span>'+esc(k)+'</span><b>'+esc(x)+'</b></div>').join('')
+ h+=sec('std','Standard',d.std)+sec('opt','Optional',d.opt,'Can be ordered on this trim at the price shown.')+sec('chk','Sources disagree',d.chk)+sec('no','Not available',d.no,'The spec grid lists this as No for this trim, and no matching option was found.')
+ return h
+}
 function featureHTML(d){
  let html=''
  if(d.specs.length)html+='<h3>Specifications</h3>'+d.specs.map(([k,x])=>'<div class="specLine"><span>'+esc(k)+'</span><b>'+esc(x)+'</b></div>').join('')
@@ -311,7 +362,7 @@ function featurePanel(){
    if(!q)return
    const empty='<p>No matching entry in this catalog. Try a different term or clear the search to browse.</p>'
    if(trim){
-     hits.innerHTML=featureHTML(featureData(v,S.ti,q))||empty
+     hits.innerHTML=featureHTMLTrim(v,S.ti,q)||'<p>Not listed for this trim in the catalog. Try a different word, or check the window sticker or VIN for this exact vehicle.</p>'
    }else{
      const years=S.view==='years'?Object.keys(models()[S.name]).sort().reverse():[S.year]
      let count=0
@@ -497,6 +548,7 @@ function perfBlock(v, t){
     ' <a href="' + esc(r.src) + '" target="_blank" rel="noopener">See the brand page</a>. Confirm there before quoting.</div></div>';
 }
 function loadPerf(){
+  fetch("verified.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if (d) VER = d; }).catch(function(){});
   fetch("data-performance.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if (!d || !d.rules) return;
     PERF = d.rules;
@@ -648,7 +700,7 @@ function secRows(v, i, sec, f, full){
   v.rows.forEach(function(r){
     if (r[0] !== sec) return;
     var x = val(r, i); if (x === "" || x === undefined) return;
-    var cf = conflict(v, i, r[2], x); if (cf) x = "Conflict: spec grid says " + x + ", but the equipment list shows \u201c" + cf + "\u201d as standard. Verify before quoting.";
+    var cf = conflict(v, i, r[2], x); if (cf){ var vf = verOf(v, i, r[2]); x = vf ? "Standard" : "Sources disagree: the spec grid says " + x + ", but the equipment list shows \u201c" + cf + "\u201d as standard. Confirm on the vehicle or the brand site."; }
     if (f && !fmatch(f, r[2] + " " + x + " " + r[1] + " " + secLabel(r[0]))) return;
     if (!cf && !f && !full && FILLER.test(String(x).trim())) { hidden++; return; }
     if (!groups[r[1]]) { groups[r[1]] = []; order.push(r[1]); }
