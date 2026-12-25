@@ -219,7 +219,7 @@ html[data-tb="jeep"] body.fresh{--brand:#1e4544}html[data-tb="ram"] body.fresh{-
 .fresh .opt.bt[data-brand] .t{color:#fff}.fresh .opt.bt[data-brand] .s{color:rgba(255,255,255,.88)}.fresh .opt.bt[data-brand]:after{color:#fff}
 html[data-tb] .fresh .list .opt[data-model],html[data-tb] .fresh .opt.family{border-left:7px solid var(--brand)}
 html[data-tb] .fresh .crumbs{border-bottom:3px solid var(--brand)}
-.fs{margin:10px 0;border:1px solid #d6e2ea;border-radius:12px;background:#fff;overflow:hidden}.fs summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}.fs summary::-webkit-details-marker{display:none}.fsc{color:#53697a;font:600 14px system-ui}.bd{display:inline-block;padding:4px 10px;border-radius:999px;font:800 12px system-ui;letter-spacing:.04em;text-transform:uppercase}.bd-std{background:#dff2e7;color:#14633b}.bd-opt{background:#fff0cf;color:#7a4e00}.bd-no{background:#e8edf1;color:#4b5b68}.bd-chk{background:#ffe4d1;color:#8a3b00}.fsn small.vf{color:#14633b;font-weight:600}.fs .muted{margin:0 12px 6px;font-size:13px}.fsr{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-top:1px solid #edf2f5}.fsn{min-width:0;overflow-wrap:anywhere}.fsn small{display:block;color:#53697a;font-size:13px;margin-top:2px}.fsp{font-weight:800;white-space:nowrap;color:#7a4e00}.specLine b{white-space:nowrap;flex:none}.specLine span{min-width:0}</style><script>
+.fs{margin:10px 0;border:1px solid #d6e2ea;border-radius:12px;background:#fff;overflow:hidden}.fs summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none}.fs summary::-webkit-details-marker{display:none}.fsc{color:#53697a;font:600 14px system-ui}.bd{display:inline-block;padding:4px 10px;border-radius:999px;font:800 12px system-ui;letter-spacing:.04em;text-transform:uppercase}.bd-std{background:#dff2e7;color:#14633b}.bd-opt{background:#fff0cf;color:#7a4e00}.bd-no{background:#e8edf1;color:#4b5b68}.bd-chk{background:#ffe4d1;color:#8a3b00}.fsn small.vf{color:#14633b;font-weight:600}.fs .muted{margin:0 12px 6px;font-size:13px}.fsr{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-top:1px solid #edf2f5}.fsn{min-width:0;overflow-wrap:anywhere}.fsn small{display:block;color:#53697a;font-size:13px;margin-top:2px}.fsp{font-weight:800;white-space:nowrap;color:#7a4e00}.specLine b{white-space:nowrap;flex:none}.specLine span{min-width:0}#csheet{position:fixed;inset:0;z-index:99;background:#fff;overflow:auto;color:#102740;font-family:system-ui}.cbar{position:sticky;top:0;display:flex;gap:8px;padding:10px;background:#f2f6f9;border-bottom:1px solid #cad9e2}.csh{max-width:760px;margin:0 auto;padding:22px 18px 40px}.csb{font:800 13px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#53697a}.csh h1{margin:4px 0 14px;font-size:28px}.csh h2{margin:18px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#14504f;border-bottom:2px solid #dbe6ec;padding-bottom:4px}.csh ul{margin:0;padding-left:20px}.csh li{margin:3px 0}.cst{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cst div{background:#f2f6f9;border-radius:10px;padding:8px 10px}.cst span{display:block;font-size:12px;color:#53697a}.cst b{font-size:16px}.csf{margin-top:24px;font-size:12px;color:#53697a;border-top:1px solid #dbe6ec;padding-top:10px}@media print{body.csopen>*:not(#csheet){display:none!important}#csheet{position:static;overflow:visible}.cbar{display:none}}</style><script>
 var TOPICS=[
  {k:'Towing & payload',al:['tow','towing','trailer','hitch','payload','tow payload'],t:function(n,s){return s!=='warranty'&&/\b(tow|towing|trailer|hitch|5th wheel|fifth wheel|gooseneck|gcwr|payload|gross combined weight)\b/.test(n)}},
  {k:'Engine & MPG',al:['engine','mpg','fuel economy','mileage','horsepower','transmission'],t:function(n,s){return s!=='warranty'&&(/^(engine liters|horsepower|torque|transmission|drive type|fuel economy|fuel tank|recommended fuel)/.test(n)||(/(\d\.\d ?l\b|\bengine\b|\bhemi\b|cummins|\bturbo\b|hybrid|phev|transmission|\bmpg\b|etorque|pentastar|hurricane|\bv6\b|\bv8\b|\bi4\b|\bi6\b|horsepower|\btorque\b)/.test(n)&&!/(badge|decal|controller|hood|gray|grey|color|hour meter|temperature gauge)/.test(n)))}},
@@ -726,7 +726,7 @@ function viewSheet(){
   h += '<div class="tiles">' + tiles.filter(function(x){ return x[1]; }).map(function(x){ return '<div class="tile"><div class="l">' + x[0] + '</div><div class="v">' + esc(x[1]) + "</div></div>"; }).join("") + "</div>";
   h += perfBlock(v, t);
   var nu = nextUp(v, i);
-  h += '<div class="actions">' + (nu > -1 ? '<button class="btn" data-step="' + nu + '">What is the step up? <span class="pn">+' + money(price(v.trims[nu]) - price(t)) + ' to ' + esc(trimName(v, v.trims[nu])) + '</span></button>' : "") + '<button class="btn sec2" data-go="pickcmp">Compare with another trim</button></div>';
+  h += '<div class="actions">' + (nu > -1 ? '<button class="btn" data-step="' + nu + '">What is the step up? <span class="pn">+' + money(price(v.trims[nu]) - price(t)) + ' to ' + esc(trimName(v, v.trims[nu])) + '</span></button>' : "") + '<button class="btn sec2" data-go="pickcmp">Compare with another trim</button><button class="btn sec2" id="csbtn">Customer sheet</button></div>';
   var hid = 0; SECS.forEach(function(sc){ hid += secRows(v, i, sc[0], "", false).hidden; });
   if (hid) h += '<div class="pills sm"><button class="pill" id="fullbtn" data-full="1" aria-pressed="' + S.full + '" data-lbl="Show ' + hid + ' empty rows (No / None)">' + (S.full ? "Hide empty rows" : "Show " + hid + " empty rows (No / None)") + "</button></div>";
   h += '<div id="sheetbody">' + sheetBody(v, i, "") + "</div>";
@@ -769,6 +769,38 @@ function sheetBody(v, i, f){
   if (!h) h = '<div class="empty">Nothing on this trim matches that. Try one word, like "warranty", "heated" or "wheels".</div>';
   return h;
 }
+
+function csheetHTML(v, i){
+  var t = v.trims[i], h = '';
+  h += '<div class="csh"><div class="csb">' + esc(BR.label) + '</div><h1>' + esc(S.year + " " + title(t.n)) + '</h1>';
+  var tiles = [["Engine", engine(v,i)], ["Horsepower", g(v,"Horsepower (hp)",i)], ["Torque", g(v,"Torque (lb.-ft.)",i)], ["Fuel economy", mpg(v,i)], ["Towing (lbs.)", g(v,"Towing capacity (lbs.)",i)], ["Payload (lbs.)", g(v,"Payload (lbs.)",i)]].filter(function(x){ return x[1]; });
+  h += '<div class="cst">' + tiles.map(function(x){ return '<div><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div>';
+  var stdN = [], optN = [];
+  v.pk.forEach(function(p){ var x = p[1][i]; if (!x) return; if (std(x) || x.charAt(0) === "S") stdN.push(p[0]); else optN.push(p[0]); });
+  var used = {}, want = ['Safety','Driver aids','Seats & comfort','Screen & tech','Audio','Cameras & parking','Off-road & 4x4','Cargo & bed','Wheels','Lights'];
+  want.forEach(function(k){
+    var tp = TOPICS.filter(function(z){ return z.k === k; })[0]; if (!tp) return;
+    var l = []; stdN.forEach(function(n){ if (!used[n] && l.length < 6 && tp.t(tnorm(n).replace(/\s+/g,' '), 'standard')) { used[n] = 1; l.push(n); } });
+    if (l.length) h += '<h2>' + esc(k) + '</h2><ul>' + l.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+  });
+  var pk = optN.filter(function(n){ return /package|group|equipment/i.test(n); }).slice(0, 8);
+  if (pk.length) h += '<h2>Available packages</h2><ul>' + pk.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+  h += '<p class="csf">Ask your sales consultant for pricing. Features, packages and availability are subject to change and vary by vehicle. Check the window sticker for the exact vehicle. Data as of ' + esc(new Date(D.scraped||Date.now()).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})) + '.</p></div>';
+  return h;
+}
+function openCSheet(){
+  var v = vehicle(S.name, S.year), i = S.ti, o = document.createElement('div'); o.id = 'csheet';
+  o.innerHTML = '<div class="cbar"><button class="btn" id="csprint">Print / Save PDF</button><button class="btn sec2" id="csshare">Share</button><button class="btn sec2" id="csclose">Close</button></div>' + csheetHTML(v, i);
+  document.body.appendChild(o); document.body.classList.add('csopen');
+}
+function closeCSheet(){ var o = document.getElementById('csheet'); if (o) o.remove(); document.body.classList.remove('csopen'); }
+document.addEventListener('click', function(e){
+  var b = e.target.closest('#csbtn,#csprint,#csshare,#csclose'); if (!b) return;
+  if (b.id === 'csbtn') openCSheet();
+  else if (b.id === 'csclose') closeCSheet();
+  else if (b.id === 'csprint') window.print();
+  else if (b.id === 'csshare') { var tx = document.querySelector('#csheet .csh').innerText; if (navigator.share) navigator.share({ title: document.querySelector('#csheet h1').innerText, text: tx }).catch(function(){}); else window.print(); }
+});
 function viewPickCmp(){
   var v = vehicle(S.name, S.year), t = v.trims[S.ti];
   var h = crumbs([BR.label, S.name + " " + S.year, "Compare"], "sheet") + '<h2 class="q">Compare ' + esc(trimName(v, t)) + " with…</h2><div class=\"list\">";
