@@ -502,7 +502,7 @@ function groupOptions(list,v){
      const choices=[...new Set(group.map(x=>x.path[depth+1]).filter(Boolean))]
      const familyLabel=choices.includes(k)&&choices.length>1?k+' family':k;const sub=choices.length>1?choices.slice(0,4).join(' · ')+(choices.length>4?' …':''):group.length+(group.length===1?' configuration':' configurations')
      b.innerHTML='<div><div class="t">'+esc(familyLabel)+'</div><div class="s">'+esc(sub)+'</div></div><div class="p">From '+money(price(v.trims[group[0].i]))+' ›</div>'
-     b.onclick=()=>{state.path=group[0].path.slice(0,depth+1);draw();window.scrollTo(0,0)}
+     b.onclick=()=>{state.path=group[0].path.slice(0,depth+1);draw();scrollPick()}
      list.append(b)
    }
  }
@@ -1227,7 +1227,15 @@ function render(){
   else if (S.view === "new") h = viewNew();
   else h = viewCompare();
   $("main").innerHTML = h; enhance();
-  window.scrollTo(0, 0);
+  scrollPick();
+}
+function scrollPick(){
+  var t = !S.q && document.querySelector(".guideChooser");
+  if (!t && !S.q && (S.view === "years" || S.view === "model")) t = document.querySelector("main h2.q");
+  if (!t){ window.scrollTo(0, 0); return; }
+  var hd = document.querySelector("header.top"), cr = document.querySelector(".crumbs");
+  var off = (hd ? hd.offsetHeight : 0) + (cr ? cr.offsetHeight : 0) + 10;
+  window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.scrollY - off));
 }
 document.addEventListener("click", function(e){
   var el = e.target.closest("[data-brand],[data-model],[data-trim],[data-perf],[data-year],[data-askyear],[data-go],[data-cmp],[data-add3],[data-rm3],[data-c2],[data-diff],[data-step],[data-retry],[data-full]");
